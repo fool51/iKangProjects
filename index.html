@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>门诊报告解读助手 · TrakCare 插件 Demo v7</title>
+<title>报告综合服务系统 · Demo</title>
 <style>
 :root{
   --blue:#1d50a2; --blue-dk:#143a78; --blue-md:#3d6db5; --blue-pale:#e8eef8;
@@ -15,11 +15,24 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{
   font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;
-  background:#dfe5ee;color:var(--text);font-size:13px;line-height:1.5;
-  padding:14px;
+  background:#eef1f6;color:var(--text);font-size:13px;line-height:1.5;
   -webkit-user-select:none;user-select:none;
 }
-.app{max-width:1320px;margin:0 auto;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 8px 30px rgba(20,58,120,.16)}
+.app{max-width:none;margin:0;background:#fff;min-height:100vh;overflow:hidden}
+.hir-top{background:#1b4f96;color:#fff;height:56px;display:flex;align-items:center;padding:0 16px;gap:22px}
+.hir-logo{display:flex;align-items:center;gap:8px;flex:none}
+.hir-logo .ik{width:34px;height:34px;border-radius:7px;background:#fff;color:#1b4f96;font-weight:800;display:flex;align-items:center;justify-content:center}
+.hir-logo b{display:block;font-size:15px;line-height:1.05}
+.hir-logo small{display:block;font-size:10px;opacity:.8;font-weight:400}
+.hir-nav{display:flex;align-items:stretch;height:56px;gap:2px}
+.hir-nav .wsb{background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;color:rgba(255,255,255,.88);height:56px;padding:0 16px;font-weight:600}
+.hir-nav .wsb.on,.hir-nav .wsb:hover{color:#fff;background:transparent;border-bottom-color:#fff}
+.hir-user{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px}
+.hir-user .av{width:28px;height:28px;border-radius:50%;background:#fff;color:#1b4f96;display:flex;align-items:center;justify-content:center;font-weight:800}
+.hir-user .out{background:transparent;border:0;color:#fff;cursor:pointer;font-size:13px}
+.op-link{background:none;border:0;color:#1b4f96;cursor:pointer;font-size:12px;padding:0 4px}
+.op-link.danger{color:#e23d3d}
+.menu-sub td:first-child{padding-left:28px}
 
 /* ---------- TrakCare 宿主外壳 ---------- */
 .trak-bar{background:var(--trak);color:#fff;padding:8px 14px;display:flex;align-items:center;gap:14px}
@@ -46,7 +59,7 @@ body{
 .mod{padding:11px 15px;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:6px}
 .mod:hover{color:var(--blue)}
 .mod.on{color:var(--blue);border-bottom-color:var(--blue)}
-.mod .ic{width:20px;height:20px;border-radius:5px;background:var(--blue-pale);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
+.mod .ic{display:none}
 .mod.on .ic{background:var(--blue);color:#fff}
 .mod .cnt{background:var(--orange);color:#fff;font-size:10px;padding:1px 6px;border-radius:9px}
 .mod .sub{font-size:10px;font-weight:500;color:var(--orange)}
@@ -217,6 +230,14 @@ tbody tr:hover{background:#f7faff}
 .kv .it{background:var(--card);border-radius:6px;padding:8px 10px}
 .kv .it span{font-size:11px;color:var(--muted)}
 .kv .it b{display:block;font-size:14px;color:var(--blue-dk);margin-top:2px}
+.maj-name{position:relative;display:inline-block}
+.maj-name b{color:var(--orange);font-size:13px}
+.maj-sub{display:block;color:#e23d3d;font-size:11px;font-weight:700;line-height:1.25}
+.svc-late{color:#e23d3d;font-weight:700}
+.maj-tip{display:none;position:absolute;left:0;bottom:calc(100% + 8px);background:#2c2c2c;color:#fff;font-size:12px;font-weight:600;padding:6px 10px;border-radius:6px;white-space:nowrap;z-index:6}
+.maj-tip:after{content:"";position:absolute;left:14px;top:100%;border:5px solid transparent;border-top-color:#2c2c2c}
+.maj-name:hover .maj-tip{display:block}
+.us-link{color:var(--blue);font-size:12px;font-weight:700}
 .ptags{display:flex;flex-wrap:wrap;gap:6px}
 .ptags .tag{font-size:12px;padding:3px 8px}
 .vlist{display:flex;flex-wrap:wrap;gap:8px}
@@ -227,6 +248,9 @@ tbody tr:hover{background:#f7faff}
 .appt-slots{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .appt-slots button.on{background:var(--orange);color:#fff;border-color:var(--orange)}
 .rulebox{border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin-bottom:6px;background:#fff;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rule-join{font-size:11px;font-weight:800;color:var(--blue);padding:0 2px 6px 12px}
+.rule-expr{margin-top:10px;background:#f4f7fb;border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:12px;line-height:1.55}
+.rule-expr pre{margin:6px 0 0;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:#243044}
 .no{color:var(--red);font-weight:700}
 .yes{color:var(--green);font-weight:700}
 .dcard{border:1px solid var(--line);border-radius:6px;padding:11px 12px;background:#fff}
@@ -401,7 +425,7 @@ p.hint{font-size:11.5px;color:var(--muted);margin:-2px 0 10px}
 </script>
 <script>
 (function(){
-  function block(e){e.preventDefault();}
+  function block(e){ if(window.__copyOk) return; e.preventDefault(); }
   document.addEventListener('contextmenu',block);
   document.addEventListener('copy',block);
   document.addEventListener('cut',block);
@@ -420,35 +444,21 @@ p.hint{font-size:11.5px;color:var(--muted);margin:-2px 0 10px}
 </script>
 <div class="app">
 
-  <!-- TrakCare 宿主 -->
-  <div class="trak-bar">
-    <div class="trak-logo">TrakCare<span> · 门诊医生工作站</span></div>
-    <div class="trak-meta">
-      <span>机构：爱康门诊 北京建国门</span>
-      <span>登录：张明 医生 / DOC10382</span>
-      <span>EpisodeID：EP-2026092000317</span>
-    </div>
-  </div>
-  <div class="trak-tabs">
-    <div class="trak-tab">患者主页</div>
-    <div class="trak-tab">门诊病历</div>
-    <div class="trak-tab">医嘱开立</div>
-    <div class="trak-tab">检验检查</div>
-    <div class="trak-tab on">报告解读助手<span class="plug">插件</span></div>
-  </div>
-
-  <!-- 工作区医生作业 / 目标与绩效 -->
-  <div class="wsbar">
-    <span class="wsl">工作区</span>
-    <button class="wsb on" data-ws="clinic" onclick="setWs('clinic')">报告解读作业</button>
-    <button class="wsb" data-ws="ops" onclick="setWs('ops')">目标与绩效</button>
-    <button class="wsb" data-ws="rule" onclick="setWs('rule')">解读规则配置</button>
-    <button class="wsb" data-ws="log" onclick="setWs('log')">解读记录查询</button>
-    <span class="hint" id="wsHint">医生工作台 · 患者上下文来自 TrakCare</span>
+  <div class="hir-top">
+    <div class="hir-logo"><span class="ik">ik</span><div><b>爱康</b><small>报告综合服务系统</small></div></div>
+    <nav class="hir-nav">
+      <button class="wsb on" data-ws="screen" onclick="setWs('screen')">高客筛选</button>
+      <button class="wsb" data-ws="clinic" onclick="setWs('clinic')">报告解读作业</button>
+      <button class="wsb" data-ws="ops" onclick="setWs('ops')">目标与绩效</button>
+      <button class="wsb" data-ws="rule" onclick="setWs('rule')">解读规则配置</button>
+      <button class="wsb" data-ws="log" onclick="setWs('log')">解读记录查询</button>
+      <button class="wsb" data-ws="perm" onclick="setWs('perm')">系统权限</button>
+    </nav>
+    <div class="hir-user"><span class="av">吴</span><span>吴经理</span><button class="out" type="button" onclick="toast('演示环境，退出仅作示意')">退出</button></div>
   </div>
 
   <!-- 患者上下文（由 TrakCare 传入） -->
-  <div class="ctx" id="ctxClinic">
+  <div class="ctx" id="ctxClinic" style="display:none">
     <span class="nm" id="ctxName">王雅琴</span>
     <span class="f"><b>性别</b>女</span>
     <span class="f"><b>年龄</b>52</span>
@@ -466,7 +476,7 @@ p.hint{font-size:11.5px;color:var(--muted);margin:-2px 0 10px}
   </div>
   <div class="ctx" id="ctxRule" style="display:none">
     <span class="nm">解读规则配置</span>
-    <span class="f"><b>角色</b>集团运营 · 吴瑶</span>
+    <span class="f"><b>角色</b>集团运营 · 吴经理</span>
     <span class="f"><b>配置域</b>门诊报告解读</span>
     <span class="f"><b>生效</b>保存后次日 00:00，紧急可手动下发</span>
     <span class="sync"><i class="dot"></i>配置直接驱动本助手的分流、AI 与话术</span>
@@ -474,25 +484,29 @@ p.hint{font-size:11.5px;color:var(--muted);margin:-2px 0 10px}
 
   <!-- 插件模块 -->
   <div class="mods">
-    <div class="mod on" data-p="p0" data-ws="clinic"><span class="ic">00</span>客户筛选与推送<span class="cnt" id="scCnt">0</span></div>
-    <div class="mod" data-p="p1" data-ws="clinic"><span class="ic">01</span>高客解读列表<span class="cnt" id="qCnt">0</span></div>
-    <div class="mod" data-p="p2" data-ws="clinic"><span class="ic">02</span>客户报告助手</div>
-    <div class="mod" data-p="p3" data-ws="clinic"><span class="ic">03</span>AI助手</div>
-    <div class="mod" data-p="p4" data-ws="clinic"><span class="ic">04</span>推荐&转化话术</div>
-    <div class="mod" data-p="p5" data-ws="clinic"><span class="ic">05</span>添加解读记录</div>
-    <div class="mod" data-p="p6" data-ws="clinic"><span class="ic">06</span>电话外呼<span class="sub">跳转至外呼系统</span></div>
+    <div class="mod on" data-p="p0" data-ws="screen">客户筛选与推送<span class="cnt" id="scCnt">0</span></div>
+    <div class="mod" data-p="p8" data-ws="screen">已推送服务列表<span class="cnt" id="psCnt">0</span></div>
+    <div class="mod" data-p="p9" data-ws="screen">操作日志</div>
+    <div class="mod" data-p="p1" data-ws="clinic" style="display:none"><span class="ic">01</span>高客解读列表<span class="cnt" id="qCnt">0</span></div>
+    <div class="mod" data-p="p2" data-ws="clinic" style="display:none"><span class="ic">02</span>客户报告助手</div>
+    <div class="mod" data-p="p3" data-ws="clinic" style="display:none"><span class="ic">03</span>AI助手</div>
+    <div class="mod" data-p="p4" data-ws="clinic" style="display:none"><span class="ic">04</span>推荐&转化话术</div>
+    <div class="mod" data-p="p5" data-ws="clinic" style="display:none"><span class="ic">05</span>添加解读记录</div>
+    <div class="mod" data-p="p6" data-ws="clinic" style="display:none"><span class="ic">06</span>电话外呼记录</div>
     <div class="mod" data-p="p10" data-ws="ops" style="display:none"><span class="ic">01</span>客群目标设定</div>
     <div class="mod" data-p="p11" data-ws="ops" style="display:none"><span class="ic">02</span>解读与分源转化</div>
     <div class="mod" data-p="p12" data-ws="ops" style="display:none"><span class="ic">03</span>绩效看板</div>
-    <div class="mod" data-p="c1" data-ws="rule" style="display:none"><span class="ic">01</span>AI 开关</div>
+    <div class="mod" data-p="c1" data-ws="rule" style="display:none"><span class="ic">01</span>AI开关</div>
     <div class="mod" data-p="c2" data-ws="rule" style="display:none"><span class="ic">02</span>客户匹配规则</div>
     <div class="mod" data-p="c3" data-ws="rule" style="display:none"><span class="ic">03</span>推荐规则</div>
-    <div class="mod" data-p="c4" data-ws="rule" style="display:none"><span class="ic">04</span>指标字典</div>
-    <div class="mod" data-p="c11" data-ws="rule" style="display:none"><span class="ic">05</span>计算指标</div>
-    <div class="mod" data-p="c5" data-ws="rule" style="display:none"><span class="ic">06</span>AI解读模版</div>
-    <div class="mod" data-p="c6" data-ws="rule" style="display:none"><span class="ic">07</span>合规护栏</div>
-    <div class="mod" data-p="c12" data-ws="rule" style="display:none"><span class="ic">08</span>检线权限</div>
-    <div class="mod" data-p="c7" data-ws="rule" style="display:none"><span class="ic">09</span>生效日志</div>
+    <div class="mod" data-p="c11" data-ws="rule" style="display:none"><span class="ic">04</span>计算指标</div>
+    <div class="mod" data-p="c5" data-ws="rule" style="display:none"><span class="ic">05</span>AI解读模板</div>
+    <div class="mod" data-p="c6" data-ws="rule" style="display:none"><span class="ic">06</span>合规护栏</div>
+    <div class="mod" data-p="c7" data-ws="rule" style="display:none"><span class="ic">07</span>生效日志</div>
+    <div class="mod" data-p="s1" data-ws="perm" style="display:none">菜单管理</div>
+    <div class="mod" data-p="s2" data-ws="perm" style="display:none">角色管理</div>
+    <div class="mod" data-p="s3" data-ws="perm" style="display:none">用户管理</div>
+    <div class="mod" data-p="c13" data-ws="perm" style="display:none">外呼租户配置</div>
   </div>
 
   <!-- ============ 00 客户筛选与推送 ============ -->
@@ -501,10 +515,11 @@ p.hint{font-size:11.5px;color:var(--muted);margin:-2px 0 10px}
       <h3 class="sec">客户筛选与推送</h3>
       <div class="banner">健康咨询师推送解读任务之前，分院到检B2C先取预约单里的客户，再按客户匹配规则和客群字段规则筛选。主动申请在本页导入，不并入分院到检B2C。</div>
       <div class="toolbar">
+        <label>客户姓名</label><input type="text" id="scName" placeholder="姓名" oninput="renderScreen()">
         <label>来源</label>
-        <select id="scSrc"><option value="">全部</option><option value="rule">分院到检B2C</option><option value="apply">主动申请</option></select>
+        <select id="scSrc" onchange="renderScreen()"><option value="">全部</option><option value="rule" selected>分院到检B2C</option><option value="apply">主动申请</option></select>
         <label>客群</label>
-        <select id="scSeg"><option value="">全部</option><option>高管</option><option>贵宾</option><option>银保</option><option>企业客户</option></select>
+        <select id="scSeg"><option value="">全部</option><option>员工</option><option>家属</option><option>高管</option><option>退休</option><option>散客</option><option>入职</option><option>贵宾</option><option>核保</option><option>职业病</option><option>专项体检</option><option>增值服务</option><option>健康证</option><option>门诊客户</option><option>银保</option><option>企业客户</option></select>
         <label>项目客源</label>
         <select id="scProj"><option value="">全部</option><option>黑金</option><option>君安</option><option>臻享</option><option>白金</option><option>贵宾</option><option>VIP</option></select>
         <label>检线</label>
@@ -517,18 +532,19 @@ p.hint{font-size:11.5px;color:var(--muted);margin:-2px 0 10px}
         <span style="margin-left:auto"></span>
         <label class="btn or sm" style="cursor:pointer">导入客户名单<input type="file" id="applyFile" accept=".xlsx,.xls,.csv" style="display:none" onchange="importApplyList(this)"></label>
         <button class="btn ghost sm" onclick="downloadApplyTpl()">导入模板</button>
+        <button class="btn ghost sm" onclick="exportScreen()">导出 Excel</button>
       </div>
       <div class="tbl-wrap">
         <table>
           <thead><tr>
             <th>客户</th><th>性别/年龄</th><th>客群</th><th>本次检线</th><th>预约单号</th><th>预约到检</th><th>套餐价</th><th>本次加项</th>
-            <th>来源</th><th>解读预约</th><th>材料</th><th>操作</th>
+            <th>来源</th><th>解读预约</th><th id="scMatTh" style="display:none">材料</th><th>操作</th>
           </tr></thead>
           <tbody id="scBody"></tbody>
         </table>
       </div>
       <div id="scPager"></div>
-      <p class="note">分院到检B2C = 预约单中有记录，且命中客户匹配规则，且满足本区域客群字段规则（客群来源、本次到检金额、本次加项金额，以及新增的客户标签）。没有预约单的客户不进入本页。客户进入该 B2C 池时，向 OMS 发送屏蔽通知。演示中何倩满足字段规则且检线为北京建国门，但预约单没有她，因此不出现。主动申请不看预约单，从名单导入，材料只接受 PDF，可一次多选。推送解读时选择日期和整点时段，预约日等于登录日（2026-10-21）的客户才会进入「高客解读列表」。</p>
+      <p class="note">来源默认「分院到检B2C」。材料列默认隐藏，只有来源选成「主动申请」才展示。「导出 Excel」导出当前筛选结果，每次导出写入操作人日志。分院到检B2C = 预约单中有记录，且命中客户匹配规则，且满足本区域客群字段规则（客群来源、本次到检金额、本次加项金额，以及新增的客户标签）。没有预约单的客户不进入本页。客户进入该 B2C 池时，向 OMS 发送屏蔽通知。演示中何倩满足字段规则且检线为北京建国门，但预约单没有她，因此不出现。主动申请不看预约单，从名单导入，材料只接受 PDF，可一次多选。推送解读时选择日期和整点时段，预约日等于登录日（2026-10-21）的客户才会进入「高客解读列表」。推送、退回和导出写入「操作日志」，只保留本人记录。</p>
     </div>
     <div id="p0Card" style="display:none">
       <div class="toolbar">
@@ -553,15 +569,63 @@ p.hint{font-size:11.5px;color:var(--muted);margin:-2px 0 10px}
     </div>
   </div>
 
+  <!-- ============ 已推送服务列表 ============ -->
+  <div class="pane" id="p8">
+    <div id="p8List">
+      <h3 class="sec">已推送服务列表</h3>
+      <div class="banner">展示从「客户筛选与推送」确认推送的客户。退回后该客户离开「高客解读列表」，并向 OMS 发送退回通知。</div>
+      <div class="toolbar">
+        <label>客户姓名</label><input type="text" id="psName" placeholder="姓名" oninput="renderPushed()">
+        <label>来源</label>
+        <select id="psSrc" onchange="renderPushed()"><option value="">全部</option><option value="rule" selected>分院到检B2C</option><option value="apply">主动申请</option></select>
+        <label>客群</label>
+        <select id="psSeg"><option value="">全部</option><option>员工</option><option>家属</option><option>高管</option><option>退休</option><option>散客</option><option>入职</option><option>贵宾</option><option>核保</option><option>职业病</option><option>专项体检</option><option>增值服务</option><option>健康证</option><option>门诊客户</option><option>银保</option><option>企业客户</option></select>
+        <label>项目客源</label>
+        <select id="psProj"><option value="">全部</option><option>黑金</option><option>君安</option><option>臻享</option><option>白金</option><option>贵宾</option><option>VIP</option></select>
+        <label>检线</label>
+        <select id="psOrg"><option value="">全部权限内检线</option></select>
+        <label>消费等级<span class="tip" tabindex="0" data-tip="tier">i</span></label>
+        <select id="psTier"><option value="">全部</option><option>A级</option><option>B级</option><option>C级</option><option>D级</option><option>E级</option></select>
+        <label>加项活跃度<span class="tip" tabindex="0" data-tip="act">i</span></label>
+        <select id="psAct"><option value="">全部</option><option>A级</option><option>B级</option><option>C级</option><option>D级</option></select>
+        <button class="btn ghost sm" onclick="renderPushed()">筛选</button>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr>
+            <th>客户</th><th>性别/年龄</th><th>客群</th><th>本次检线</th><th>预约单号</th><th>预约到检</th><th>套餐价</th><th>本次加项</th>
+            <th>来源</th><th>解读预约</th><th>服务状态</th><th id="psMatTh" style="display:none">材料</th><th>操作</th>
+          </tr></thead>
+          <tbody id="psBody"></tbody>
+        </table>
+      </div>
+      <div id="psPager"></div>
+      <p class="note">列表字段与「客户筛选与推送」相同，并增加「服务状态」。一条解读记录为已完成，多条为二次解读；超过预约解读时间仍没有解读记录为解读逾期，用红字标出；其余为待服务。来源默认「分院到检B2C」，材料列同样只在来源为「主动申请」时展示。退回会取消本次解读预约，客户从「高客解读列表」消失，并向 OMS 发送退回通知。</p>
+    </div>
+  </div>
+
+  <!-- ============ 操作日志 ============ -->
+  <div class="pane" id="p9">
+    <h3 class="sec">操作日志</h3>
+    <div class="banner" id="olBan">只展示当前登录人本人的推送、退回和导出记录。</div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>时间</th><th>操作人</th><th>客户</th><th>会员卡号</th><th>操作</th><th>说明</th></tr></thead>
+      <tbody id="olBody"></tbody>
+    </table></div>
+    <div id="olPager"></div>
+    <p class="note">每条推送、退回、导出都会写入日志，并保存到操作日志库。列表按登录人过滤，看不到其他人的操作。</p>
+  </div>
+
   <!-- ============ 01 高客解读列表 ============ -->
   <div class="pane" id="p1">
     <h3 class="sec">高客解读列表</h3>
     <div class="banner" id="lineBan">登录日 2026-10-21。只显示「客户筛选与推送」中已预约到当天、且检线在本人权限内的客户。</div>
     <div class="toolbar">
+      <label>客户姓名</label><input type="text" id="qCust" placeholder="姓名" oninput="renderQueue()">
       <label>来源</label>
-      <select id="qSrc"><option value="">全部</option><option value="rule">分院到检B2C</option><option value="apply">主动申请</option></select>
+      <select id="qSrc" onchange="renderQueue()"><option value="">全部</option><option value="rule" selected>分院到检B2C</option><option value="apply">主动申请</option></select>
       <label>客群</label>
-      <select id="qSeg"><option value="">全部</option><option>高管</option><option>贵宾</option><option>银保</option><option>企业客户</option></select>
+      <select id="qSeg"><option value="">全部</option><option>员工</option><option>家属</option><option>高管</option><option>退休</option><option>散客</option><option>入职</option><option>贵宾</option><option>核保</option><option>职业病</option><option>专项体检</option><option>增值服务</option><option>健康证</option><option>门诊客户</option><option>银保</option><option>企业客户</option></select>
       <label>项目客源</label>
       <select id="qProj"><option value="">全部</option><option>黑金</option><option>君安</option><option>臻享</option><option>白金</option><option>贵宾</option><option>VIP</option></select>
       <label>检线</label>
@@ -579,13 +643,13 @@ p.hint{font-size:11.5px;color:var(--muted);margin:-2px 0 10px}
       <table>
         <thead><tr>
           <th>客户</th><th>性别/年龄</th><th>爱康卡号</th><th>本次体检检线</th>
-          <th>客群</th><th>来源</th><th>预约时段</th><th>阳性项</th><th>命中规则</th><th>操作</th>
+          <th>客群</th><th>预约时段</th><th>阳性项</th><th>操作</th>
         </tr></thead>
         <tbody id="qBody"></tbody>
       </table>
     </div>
     <div id="qPager"></div>
-    <p class="note">「高客解读列表」的数据来自「客户筛选与推送」里已经选定预约、且预约日期为登录当日的客户，并继续按本人检线权限过滤。未推送或预约在其他日期的客户不会出现在这里。</p>
+    <p class="note">来源默认「分院到检B2C」。来源列和命中规则列不展示。「高客解读列表」的数据来自「客户筛选与推送」里已经选定预约、且预约日期为登录当日的客户，并继续按本人检线权限过滤。未推送或预约在其他日期的客户不会出现在这里。从「已推送服务列表」退回的客户会从本列表去掉。</p>
   </div>
 
   <!-- ============ 02 报告助手 ============ -->
@@ -612,12 +676,14 @@ p.hint{font-size:11.5px;color:var(--muted);margin:-2px 0 10px}
         <div class="tabs">
           <div class="tab on" data-s onclick="switchSug(this,'s1')" id="tabAbn">指标判读</div>
           <div class="tab" data-s onclick="switchSug(this,'s3')" id="tabHist">历年指标</div>
+          <div class="tab" data-s onclick="switchSug(this,'s4')" id="tabUs">超声影像</div>
         </div>
         <div id="sug1"></div>
         <div id="sug3" style="display:none;font-size:12.5px"></div>
+        <div id="sug4" style="display:none"></div>
       </div>
     </div>
-    <p class="note">「AI综合建议」已并入「AI助手」，进入该模块即展示。本页保留指标判读和历年指标，用标签筛选：选中即展示，再点即隐藏。「独立报告指标」展示从独立报告项目回收的指标。「客户上传报告」只展示主动申请客户已上传的 PDF。上传入口在「客户筛选与推送」的主动申请名单。</p>
+    <p class="note">「AI综合建议」已并入「AI助手」，进入该模块即展示。本页保留指标判读、历年指标和超声影像。超声影像默认以图片链接展示，点开后可左右翻页。超声类异常结论下方提供「超声影像」链接。指标判读用标签筛选：选中即展示，再点即隐藏。「独立报告指标」展示从独立报告项目回收的指标。「客户上传报告」只展示主动申请客户已上传的 PDF。上传入口在「客户筛选与推送」的主动申请名单。</p>
   </div>
 
   <!-- ============ 03 AI 解读 ============ -->
@@ -788,7 +854,7 @@ p.hint{font-size:11.5px;color:var(--muted);margin:-2px 0 10px}
 
     </div>
     <div class="seg2" id="tgSegs"></div>
-    <p class="note">健康咨询师推送解读任务之前，圈定范围先取预约单，再套字段规则。默认规则为客群来源、本次到检金额、本次加项金额；可继续新增字段，枚举值来自客户标签（如加项活跃度）。同一字段多条规则按「或」命中，不同字段按「且」同时满足。没有预约单的客户不计入命中。主动申请不在这里配置，也不参与规则圈定。符合圈定范围的客户进入分院到检 B2C 池后，即向 OMS 发送屏蔽通知。华北按当前登录检线内、且在预约单中的演示客户实时计算，其他区域为周期快照。</p>
+    <p class="note">健康咨询师推送解读任务之前，圈定范围先取预约单，再套字段规则。默认规则为客群来源、本次到检金额、本次加项金额；可继续新增字段，枚举值来自客户标签（如加项活跃度）。同一字段的多条取值固定按「或」命中。不同字段之间可选「且」或「或」，一次圈定只用一种，默认「且」。下方查询表达式由配置生成，只读：枚举字段编译成正则，数值字段保留比较符。没有预约单的客户不计入命中。主动申请不在这里配置，也不参与规则圈定。符合圈定范围的客户进入分院到检 B2C 池后，即向 OMS 发送屏蔽通知。华北按当前登录检线内、且在预约单中的演示客户实时计算，其他区域为周期快照。</p>
   </div>
 
   <!-- ============ 11 完成进度 ============ -->
@@ -968,11 +1034,72 @@ p.hint{font-size:11.5px;color:var(--muted);margin:-2px 0 10px}
       <tbody id="pmBody"></tbody>
     </table></div>
     <div id="pmPager"></div>
-    <p class="note">当前演示登录人是张明。改他的检线并保存后，回到「高客解读列表」，列表会按新权限立即收窄。</p>
+    <p class="note">当前演示登录人是张明。改他的检线并保存后，回到「高客解读列表」，列表会按新权限立即收窄。检线分配已并入「系统权限 · 用户管理」。</p>
+  </div>
+
+  <div class="pane" id="c13">
+    <h3 class="sec">外呼租户配置</h3>
+    <p class="hint">维护得助外呼租户，并用邮箱账户绑定 MIS 用户。同一邮箱只能绑定一个租户。</p>
+    <div class="toolbar">
+      <label>租户名称</label><input type="text" id="tnName" placeholder="请输入租户名称">
+      <label>租户ID</label><input type="text" id="tnId" placeholder="请输入租户ID">
+      <label>状态</label>
+      <select id="tnSt"><option value="">全部</option><option>正常</option><option>停用</option></select>
+      <label>邮箱账户</label><input type="text" id="tnMail" placeholder="请输入邮箱账户">
+      <button class="btn sm" onclick="renderTenant()">查询</button>
+      <button class="btn ghost sm" onclick="tnName.value='';tnId.value='';tnSt.value='';tnMail.value='';renderTenant()">清空</button>
+      <button class="btn sm" onclick="toast('演示环境，新增租户仅作示意')">新增租户配置</button>
+    </div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>序号</th><th>租户名称</th><th>租户ID</th><th>状态</th><th>单点登录域名</th><th>APPID</th><th>邮箱账户</th><th>操作人</th><th>操作时间</th><th>操作</th></tr></thead>
+      <tbody id="tnBody"></tbody>
+    </table></div>
+  </div>
+
+  <div class="pane" id="s1">
+    <h3 class="sec">菜单管理</h3>
+    <div class="toolbar" style="background:#fff">
+      <button class="btn sm" onclick="openMenuForm(null)">新增菜单</button>
+    </div>
+    <div class="tbl-wrap" style="max-height:640px"><table>
+      <thead><tr><th>菜单名称</th><th>类型</th><th>排序</th><th>路径</th><th>组件</th><th>状态</th><th>操作</th></tr></thead>
+      <tbody id="menuBody"></tbody>
+    </table></div>
+  </div>
+
+  <div class="pane" id="s2">
+    <h3 class="sec">角色管理</h3>
+    <div class="toolbar">
+      <label>角色名称</label><input type="text" id="roleQ" placeholder="角色名称">
+      <button class="btn sm" onclick="renderRoles()">查询</button>
+      <button class="btn ghost sm" onclick="roleQ.value='';renderRoles()">清空</button>
+      <button class="btn sm" onclick="toast('演示环境，新增角色仅作示意')">新增角色</button>
+    </div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>序号</th><th>角色名称</th><th>状态</th><th>操作</th></tr></thead>
+      <tbody id="roleBody"></tbody>
+    </table></div>
+  </div>
+
+  <div class="pane" id="s3">
+    <h3 class="sec">用户管理</h3>
+    <p class="hint">用户与检线权限在同一张表。分配检线在「分配角色」之后。医生登录后只能看到本次体检检线落在本人权限内的客户。</p>
+    <div class="toolbar">
+      <label>用户名</label><input type="text" id="userName" placeholder="用户名">
+      <label>邮箱</label><input type="text" id="userMail" placeholder="邮箱">
+      <label>手机号</label><input type="text" id="userPhone" placeholder="手机号">
+      <button class="btn sm" onclick="renderUsers()">查询</button>
+      <button class="btn ghost sm" onclick="userName.value='';userMail.value='';userPhone.value='';renderUsers()">清空</button>
+      <span style="margin-left:auto;font-size:11px;color:var(--muted)">共 <b id="userN">0</b> 条</span>
+    </div>
+    <div class="tbl-wrap" style="max-height:640px"><table>
+      <thead><tr><th>序号</th><th>用户名</th><th>邮箱</th><th>手机号</th><th>状态</th><th>已分配角色</th><th>已分配检线</th><th>最新修改时间</th><th>操作</th></tr></thead>
+      <tbody id="userBody"></tbody>
+    </table></div>
   </div>
 
   <div class="pane" id="c5">
-    <h3 class="sec">AI解读模版</h3>
+    <h3 class="sec">AI解读模板</h3>
     <p class="hint">统一医生端 AI 生成结构，也是质检「模版完整度」的依据。可在下方直接改四段结构文案，或上传 / 替换系统 Prompt。变更留版本，旧版本可回溯。</p>
     <div class="toolbar">
       <label>版本</label><select id="tplVer"><option>v2.1（生效中）</option><option>v2.0</option><option>v1.3</option></select>
@@ -1227,6 +1354,41 @@ p.hint{font-size:11.5px;color:var(--muted);margin:-2px 0 10px}
   </div>
   <div class="ft"><button class="btn ghost" onclick="mdL.classList.remove('on')">关闭</button><button class="btn or" onclick="savePerm()">保存</button></div>
 </div></div>
+<div class="modal" id="mdMenu"><div class="md" style="width:560px">
+  <h3>新增菜单</h3>
+  <div class="bd">
+    <div class="idx"><span>* 名称</span><input type="text" id="mfName" placeholder="名称" style="width:280px"></div>
+    <div class="idx"><span>父菜单</span><select id="mfParent" style="width:280px"></select></div>
+    <div class="idx"><span>* 类型</span><select id="mfType" style="width:280px"><option>菜单</option><option>目录</option></select></div>
+    <div class="idx"><span>排序</span><input type="number" id="mfSort" value="0" style="width:120px"></div>
+    <div class="idx"><span>路径</span><input type="text" id="mfPath" placeholder="如 /permission/menu" style="width:280px"></div>
+    <div class="idx"><span>组件</span><input type="text" id="mfComp" style="width:280px"></div>
+    <div class="idx"><span>* 状态</span><span><label><input type="radio" name="mfSt" value="有效" checked> 有效</label> <label style="margin-left:12px"><input type="radio" name="mfSt" value="无效"> 无效</label></span></div>
+  </div>
+  <div class="ft"><button class="btn ghost" onclick="mdMenu.classList.remove('on')">取消</button><button class="btn" onclick="saveMenuForm()">保存</button></div>
+</div></div>
+<div class="modal" id="mdRole"><div class="md" style="width:520px">
+  <h3 id="mdRoleTitle">分配菜单</h3>
+  <div class="bd" id="roleTree" style="max-height:420px;overflow:auto"></div>
+  <div class="ft"><button class="btn ghost" onclick="mdRole.classList.remove('on')">取消</button><button class="btn" onclick="saveRoleMenus()">保存</button></div>
+</div></div>
+<div class="modal" id="mdUs"><div class="md" style="width:720px">
+  <h3 id="usTitle">超声影像</h3>
+  <div class="bd" style="text-align:center">
+    <img id="usImg" alt="超声影像" style="max-width:100%;height:380px;object-fit:contain;background:#07140f;border-radius:6px">
+    <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px">
+      <button class="btn ghost" type="button" onclick="turnUs(-1)">上一张</button>
+      <span id="usPage" style="font-size:12px;color:var(--muted)"></span>
+      <button class="btn ghost" type="button" onclick="turnUs(1)">下一张</button>
+    </div>
+  </div>
+  <div class="ft"><button class="btn ghost" onclick="mdUs.classList.remove('on')">关闭</button></div>
+</div></div>
+<div class="modal" id="mdUserRole"><div class="md" style="width:480px">
+  <h3 id="mdUserRoleTitle">分配角色</h3>
+  <div class="bd" id="userRoleBox"></div>
+  <div class="ft"><button class="btn ghost" onclick="mdUserRole.classList.remove('on')">取消</button><button class="btn" onclick="saveUserRoles()">保存</button></div>
+</div></div>
 <div id="toast"></div>
 
 <script>
@@ -1240,7 +1402,7 @@ const DOCS=[
 ];
 const LOGIN_DAY='2026-10-21';
 const Q=[
- {id:1,name:"王雅琴",sex:"女",age:52,card:"IK202600183",org:"北京建国门",tier:"A级",seg:"高管",active:"A级",projSrc:"黑金",orgType:"集团企业",pkgAmt:6800,addonAmt:2400,histAddon:18600,visits:6,company:"远景控股集团",pos:7,rule:"M-01 代谢主线",center:"代谢管理门诊",tel:"138****1028",source:"rule",appt:{date:"2026-10-21",slot:"09:00–10:00"},files:[]},
+ {id:1,name:"王雅琴",sex:"女",age:52,card:"IK202600183",org:"北京建国门",tier:"A级",seg:"高管",active:"A级",projSrc:"黑金",orgType:"集团企业",pkgAmt:6800,addonAmt:2400,histAddon:18600,visits:6,company:"远景控股集团",pos:7,rule:"M-01 代谢主线",center:"代谢管理门诊",tel:"138****1028",source:"rule",major:true,appt:{date:"2026-10-21",slot:"09:00–10:00"},files:[]},
  {id:2,name:"周建国",sex:"男",age:61,card:"IK202601033",org:"北京建国门",tier:"A级",seg:"贵宾",active:"A级",projSrc:"君安",orgType:"个人",pkgAmt:7500,addonAmt:1800,histAddon:12400,visits:8,company:"个人客户",pos:9,rule:"M-02 心脑血管",center:"心脑血管门诊",tel:"139****6631",source:"rule",ikangReady:false,trakRow:"RID2026102102",appt:{date:"2026-10-21",slot:"14:00–15:00"},files:[]},
  {id:3,name:"陈志远",sex:"男",age:47,card:"IK202600471",org:"上海五角场",tier:"B级",seg:"高管",active:"B级",projSrc:"臻享",orgType:"集团企业",pkgAmt:5200,addonAmt:2100,histAddon:9600,visits:4,company:"浦江实业",pos:5,rule:"M-01 代谢主线",center:"代谢管理门诊",tel:"136****2290",source:"rule",appt:null,files:[]},
  {id:4,name:"孙丽华",sex:"女",age:56,card:"IK202601502",org:"南京新街口",tier:"C级",seg:"银保",active:"B级",projSrc:"白金",orgType:"保险公司",pkgAmt:3200,addonAmt:1200,histAddon:5400,visits:3,company:"安联人寿",pos:6,rule:"M-03 甲状腺",center:"内分泌门诊",tel:"137****4418",source:"rule",appt:null,files:[]},
@@ -1248,9 +1410,9 @@ const Q=[
  {id:6,name:"吴敏",sex:"女",age:44,card:"IK202601245",org:"成都天府",tier:"D级",seg:"贵宾",active:"A级",projSrc:"VIP",orgType:"银行",pkgAmt:2200,addonAmt:900,histAddon:4300,visits:5,company:"招商银行成都",pos:3,rule:"M-02 心脑血管",center:"心脑血管门诊",tel:"186****0912",source:"rule",appt:null,files:[]},
  {id:7,name:"赵晓峰",sex:"男",age:35,card:"IK202601388",org:"深圳福田",tier:"E级",seg:"企业客户",active:"D级",projSrc:"臻享",orgType:"集团企业",pkgAmt:1500,addonAmt:600,histAddon:800,visits:1,company:"斯达领科",pos:3,rule:"M-01 代谢主线",center:"代谢管理门诊",tel:"135****5506",source:"rule",appt:null,files:[]},
  {id:8,name:"郑浩",sex:"男",age:41,card:"IK202601677",org:"武汉光谷",tier:"E级",seg:"企业客户",active:"B级",projSrc:"黑金",orgType:"集团企业",pkgAmt:1200,addonAmt:520,histAddon:600,visits:1,company:"光谷生物",pos:2,rule:"主动申请",center:"综合健康管理门诊",tel:"133****8841",source:"apply",appt:null,files:[]},
- {id:9,name:"韩雪",sex:"女",age:49,card:"IK202601802",org:"北京建国门",tier:"B级",seg:"银保",active:"A级",projSrc:"白金",orgType:"保险公司",pkgAmt:4200,addonAmt:960,histAddon:7200,visits:4,company:"泰康人寿北京",pos:5,rule:"M-03 甲状腺",center:"内分泌门诊",tel:"136****7712",source:"rule",appt:null,files:[]},
+ {id:9,name:"韩雪",sex:"女",age:49,card:"IK202601802",org:"北京建国门",tier:"B级",seg:"银保",active:"A级",projSrc:"白金",orgType:"保险公司",pkgAmt:4200,addonAmt:960,histAddon:7200,visits:4,company:"泰康人寿北京",pos:5,rule:"M-03 甲状腺",center:"内分泌门诊",tel:"136****7712",source:"rule",appt:{date:"2026-10-20",slot:"10:00–11:00"},files:[]},
  {id:10,name:"马超",sex:"男",age:44,card:"IK202601915",org:"北京建国门",tier:"C级",seg:"高管",active:"B级",projSrc:"贵宾",orgType:"集团企业",pkgAmt:2600,addonAmt:300,histAddon:1500,visits:2,company:"首钢基金",pos:2,rule:"M-05 综合管理",center:"综合健康管理门诊",tel:"139****2204",source:"rule",appt:null,files:[]},
- {id:11,name:"林晓雯",sex:"女",age:43,card:"IK202601966",org:"北京建国门",tier:"D级",seg:"企业客户",active:"A级",projSrc:"VIP",orgType:"集团企业",pkgAmt:0,addonAmt:0,histAddon:4200,visits:3,company:"客户主动预约",pos:4,rule:"主动申请",center:"综合健康管理门诊",tel:"131****9088",source:"apply",appt:null,files:["外院生化报告.pdf"]},
+ {id:11,name:"林晓雯",sex:"女",age:43,card:"IK202601966",org:"北京建国门",tier:"D级",seg:"企业客户",active:"A级",projSrc:"VIP",orgType:"集团企业",pkgAmt:0,addonAmt:0,histAddon:4200,visits:3,company:"客户主动预约",pos:4,rule:"主动申请",center:"综合健康管理门诊",tel:"131****9088",source:"apply",appt:{date:"2026-12-08",slot:"15:00–16:00"},files:["外院生化报告.pdf"]},
  {id:12,name:"何倩",sex:"女",age:46,card:"IK202602088",org:"北京建国门",tier:"A级",seg:"高管",active:"A级",projSrc:"君安",orgType:"集团企业",pkgAmt:5600,addonAmt:1200,histAddon:6400,visits:3,company:"华润集团",pos:4,rule:"M-01 代谢主线",center:"代谢管理门诊",tel:"138****6620",source:"rule",appt:null,files:[]}
 ];
 const ORDERS=[
@@ -1437,6 +1599,9 @@ const AI={
     a4:"【优先级】以「尽快确诊 + 启动调脂」为第一优先，健康管理为辅助。\n【饮食】低嘌呤、低盐、控碳水，限制动物内脏与酒精。\n【运动】在心血管科评估后开展，起步以快走为主。\n【营养补充】叶酸联合 B6、B12 改善同型半胱氨酸，需与主治医生用药方案协调。\n【随访】1 个月内复核血糖与血脂；颈动脉超声 6 个月复查。\n【转诊】内分泌科、心血管内科、呼吸科。"}
 };
 let LOGS=[
+  {name:"王雅琴",card:"IK202600183",proj:"远景控股集团",tel:"138****1028",res:"已完成",dur:"26分10秒",way:"门诊面对面",sat:"5",op:"张明",note:"代谢主线解读",when:"2026-10-21 09:40"},
+  {name:"韩雪",card:"IK202601802",proj:"泰康人寿北京",tel:"136****7712",res:"已完成",dur:"18分00秒",way:"电话外呼",sat:"4",op:"张明",note:"甲状腺随访解读",when:"2026-10-20 10:40"},
+  {name:"韩雪",card:"IK202601802",proj:"泰康人寿北京",tel:"136****7712",res:"已完成",dur:"12分20秒",way:"电话外呼",sat:"—",op:"张明",note:"补充解读",when:"2026-10-20 16:10"},
   {name:"邵理萍",card:"0021002208227069",proj:"安联人寿保险有限公司",tel:"136****5205",res:"已完成",dur:"30分26秒",way:"电话外呼",sat:"—",op:"张明",note:"阳性异常结果解读",when:"2026-09-18 14:22"},
   {name:"刘亚鑫",card:"1111000616366386",proj:"爱康国宾电商事业部",tel:"176****4788",res:"已完成",dur:"18分02秒",way:"门诊面对面",sat:"4",op:"刘颖",note:"全面解读 + 199 复查包意向",when:"2026-09-18 11:05"},
   {name:"选祥健",card:"0755000035532605",proj:"深圳斯达领科网络科技",tel:"189****4833",res:"已完成",dur:"22分40秒",way:"电话外呼",sat:"5",op:"张明",note:"代谢主线，推荐复查包",when:"2026-09-17 16:41"}
@@ -1448,9 +1613,18 @@ let CALLS=[
 let CUR=1, RPT="ikang", THIRDID=null, timer=null, sec=0, callTimer=null, callSec=0;
 
 function go(id){
+  if(typeof p0Card!=='undefined' && p0Card){
+    p0Card.style.display='none';
+    if(p0List) p0List.style.display='';
+    const backList=document.getElementById('p8List');
+    if(backList) backList.style.display='';
+  }
   document.querySelectorAll('.mod').forEach(x=>x.classList.toggle('on',x.dataset.p===id));
   document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('on',x.id===id));
   if(id==='p0') renderScreen();
+  if(id==='p1') renderQueue();
+  if(id==='p8') renderPushed();
+  if(id==='p9') renderOpLog();
   if(id==='p3') renderAiBrief();
   if(id==='p4') renderRecs();
   if(id==='p5') fillForm();
@@ -1466,7 +1640,11 @@ function go(id){
   if(id==='c4') renderDict();
   if(id==='c11') renderRatio();
   if(id==='c12') renderPerm();
+  if(id==='c13') renderTenant();
   if(id==='c7') renderLog();
+  if(id==='s1') renderMenus();
+  if(id==='s2') renderRoles();
+  if(id==='s3') renderUsers();
 }
 function setWs(ws){
   document.querySelectorAll('.wsb').forEach(b=>b.classList.toggle('on',b.dataset.ws===ws));
@@ -1478,14 +1656,7 @@ function setWs(ws){
   ctxClinic.style.display=ws==='clinic'?'':'none';
   ctxOps.style.display=ws==='ops'?'':'none';
   ctxRule.style.display=ws==='rule'?'':'none';
-  wsHint.textContent=ws==='clinic'
-    ?'医生工作台 · 患者上下文来自 TrakCare'
-    :ws==='ops'
-    ?'区域运营 · 目标上传、完成对照与绩效看板'
-    :ws==='log'
-    ?'解读记录查询'
-    :'集团运营 · 匹配、推荐、AI 解读模版与护栏在此配置';
-  go(ws==='ops'?'p10':ws==='rule'?'c1':ws==='log'?'p7':'p0');
+  go(ws==='screen'?'p0':ws==='ops'?'p10':ws==='rule'?'c1':ws==='log'?'p7':ws==='perm'?'s1':'p1');
 }
 document.querySelectorAll('.mod').forEach(m=>m.onclick=()=>go(m.dataset.p));
 
@@ -1531,7 +1702,7 @@ function setPageSize(key, size){
   (PAGE_GO[key]||function(){})();
 }
 const PAGE_GO={
-  sc:()=>renderScreen(), q:()=>renderQueue(), call:()=>renderCalls(), log:()=>renderLogs(),
+  sc:()=>renderScreen(), q:()=>renderQueue(), ps:()=>renderPushed(), ol:()=>renderOpLog(), call:()=>renderCalls(), log:()=>renderLogs(),
   ad:()=>renderAddon(), ai:()=>renderAi(), m:()=>renderMatch(), r:()=>renderRule(),
   d:()=>renderDict(), f:()=>renderRatio(), pm:()=>renderPerm(), l:()=>renderLog()
 };
@@ -1542,24 +1713,26 @@ function todayBooked(){
   return Q.filter(r=>lines.includes(r.org)&&r.appt&&r.appt.date===LOGIN_DAY);
 }
 function renderQueue(){
-  const src=qSrc.value, seg=qSeg.value, proj=qProj.value, act=qAct.value;
+  const src=qSrc.value, seg=qSeg.value, proj=qProj.value, act=qAct.value, name=qCust.value.trim();
   const t=fTier.value,p=+fPos.value,o=fOrg.value;
   const lines=myLines();
-  const rows=todayBooked().filter(r=>(!src||r.source===src)&&(!seg||r.seg===seg)&&(!proj||r.projSrc===proj)&&(!t||r.tier===t)&&(!act||r.active===act)&&(r.pos>=p)&&(!o||r.org===o));
-  pageKeep('q', [src,seg,proj,t,act,p,o].join('|'));
+  const rows=todayBooked().filter(r=>(!name||r.name.includes(name))&&(!src||r.source===src)&&(!seg||r.seg===seg)&&(!proj||r.projSrc===proj)&&(!t||r.tier===t)&&(!act||r.active===act)&&(r.pos>=p)&&(!o||r.org===o));
+  pageKeep('q', [name,src,seg,proj,t,act,p,o].join('|'));
   const htmls=rows.map(r=>`<tr>
-    <td><b>${r.name}</b></td><td>${r.sex} / ${r.age}</td><td>${r.card}</td><td>${r.org}</td>
+    <td>${qNameCell(r)}</td><td>${r.sex} / ${r.age}</td><td>${r.card}</td><td>${r.org}</td>
     <td>${r.seg}</td>
-    <td>${r.source==='apply'?'<span class="tag warn">主动申请</span>':'<span class="tag">规则圈定</span>'}</td>
     <td>${r.appt.slot}</td>
     <td><span class="tag ${r.pos>=5?'warn':''}">${r.pos} 项</span></td>
-    <td style="font-size:11px;color:var(--muted)">${r.rule}</td>
     <td>${r.ikangReady===false?'<button class="btn ghost sm" disabled>报告未出</button>':'<button class="btn ghost sm" onclick="jump('+r.id+')">查看报告</button>'}</td>
   </tr>`);
-  const pg=paintPage('q', htmls, '<tr><td colspan="10">登录当日还没有已预约客户</td></tr>');
+  const pg=paintPage('q', htmls, '<tr><td colspan="8">登录当日还没有已预约客户</td></tr>');
   qBody.innerHTML=pg.body; qPager.innerHTML=pg.pager;
   qCnt.textContent=rows.length;
   lineBan.textContent='登录日 '+LOGIN_DAY+'。可见检线：'+(lines.join('、')||'无')+'。只显示「客户筛选与推送」里预约到这一天的客户。';
+}
+function qNameCell(r){
+  if(!r.major) return `<b>${r.name}</b>`;
+  return `<span class="maj-name"><span class="maj-tip">重阳提前解读</span><b>${r.name}</b><span class="maj-sub">重阳提前解读</span></span>`;
 }
 function myLines(){
   const p=PERMS.find(x=>x.name==='张明');
@@ -1567,7 +1740,7 @@ function myLines(){
 }
 function fillOrgFilter(){
   const ls=myLines();
-  [fOrg, document.getElementById('scOrg')].forEach(sel=>{
+  [fOrg, document.getElementById('scOrg'), document.getElementById('psOrg')].forEach(sel=>{
     if(!sel) return;
     const cur=sel.value;
     sel.innerHTML='<option value="">全部权限内检线</option>'+ls.map(o=>`<option>${o}</option>`).join('');
@@ -1661,6 +1834,7 @@ function renderPreview(){
     .concat(FILT.hist.best?bestRows:[])
     .concat(FILT.hist.calc?extra:[]);
   sug3.innerHTML=filtBar('hist',[['ref','超出参考'],['best','非最佳'],['calc','计算指标']])+(charts.length?renderHist(charts):'<p style="font-size:12px;color:var(--muted)">未选中数据类型，或当前没有匹配指标。</p>');
+  sug4.innerHTML=renderUsLinks(d);
   if(RPT==='ikang'){
     thirdList.style.display='none'; pdfBody.style.display=''; pdfPage.style.display='';
     pdfBar.style.display='flex';
@@ -1733,6 +1907,7 @@ function switchSug(el,id){
   el.classList.add('on');
   sug1.style.display=id==='s1'?'':'none';
   sug3.style.display=id==='s3'?'':'none';
+  sug4.style.display=id==='s4'?'':'none';
 }
 const FILT={judge:{abn:true,ref:true,best:true,calc:true,indep:true},hist:{ref:true,best:true,calc:true}};
 function toggleFilt(group,key){
@@ -1786,10 +1961,61 @@ function renderIndep(){
     return head+body;
   }).join('');
 }
+function isUsDept(name){return /超声|彩超/.test(name||'');}
+function usFrame(title, cap, n){
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">
+    <rect width="640" height="420" fill="#07140f"/>
+    <ellipse cx="320" cy="210" rx="${210+n*8}" ry="${150-n*6}" fill="#10281c" stroke="#3d8f6a" stroke-width="2"/>
+    <path d="M180 220 Q320 ${160+n*18} 470 210" fill="none" stroke="#d7ffe8" stroke-width="3" opacity=".85"/>
+    <circle cx="${250+n*30}" cy="${190+n*8}" r="${10+n*3}" fill="#9dffc8" opacity=".7"/>
+    <text x="24" y="36" fill="#d7ffe8" font-size="18" font-family="sans-serif">${title}</text>
+    <text x="24" y="390" fill="#9ecfb6" font-size="14" font-family="sans-serif">${cap}</text>
+  </svg>`;
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+const US_SET={
+  '甲状腺超声':['右叶切面','血流信号'],
+  '腹部彩超':['肝内回声','门静脉','CDFI'],
+  '颈动脉超声':['右侧斑块','左侧颈动脉']
+};
+function usImages(dept){
+  const caps=US_SET[dept]||['切面 1','切面 2'];
+  return caps.map((c,i)=>usFrame(dept, c, i+1));
+}
+let US_NOW=[], US_I=0;
+function renderUsLinks(d){
+  const items=(d.abn||[]).filter(a=>isUsDept(a[0]));
+  if(!items.length) return '<p style="font-size:12px;color:var(--muted)">暂无超声影像</p>';
+  return items.map(a=>{
+    const imgs=usImages(a[0]);
+    const links=imgs.map((_,i)=>`<a class="us-link" href="javascript:openUs('${a[0]}',${i})">超声影像 ${i+1}</a>`).join('　');
+    return `<div class="cc"><div class="k">【${a[0]}】</div><div class="d">${links}</div></div>`;
+  }).join('');
+}
+function openUs(dept, i){
+  US_NOW=usImages(dept);
+  US_I=Math.max(0, Math.min(i||0, US_NOW.length-1));
+  usTitle.textContent='超声影像 · '+dept;
+  paintUs();
+  mdUs.classList.add('on');
+}
+function paintUs(){
+  if(!US_NOW.length) return;
+  usImg.src=US_NOW[US_I];
+  usPage.textContent=(US_I+1)+' / '+US_NOW.length;
+}
+function turnUs(step){
+  if(!US_NOW.length) return;
+  US_I=(US_I+step+US_NOW.length)%US_NOW.length;
+  paintUs();
+}
 function judgeBlocks(d, refRows, bestRows, extra, indepOn){
   const parts=[];
   if(FILT.judge.abn){
-    parts.push(`<div class="struct-h">异常结论</div>`+(d.abn.length?d.abn.map(a=>`<div class="cc"><div class="k">【${a[0]}】</div><div class="t">${a[1]}</div><div class="d">${a[2]}</div></div>`).join(''):'<div class="cc"><div class="d">无</div></div>'));
+    parts.push(`<div class="struct-h">异常结论</div>`+(d.abn.length?d.abn.map(a=>{
+      const link=isUsDept(a[0])?`<div><a class="us-link" href="javascript:openUs('${a[0]}',0)">超声影像</a></div>`:'';
+      return `<div class="cc"><div class="k">【${a[0]}】</div>${link?`<div class="d">${a[2]}</div><div class="t">${a[1]}</div>${link}`:`<div class="t">${a[1]}</div><div class="d">${a[2]}</div>`}</div>`;
+    }).join(''):'<div class="cc"><div class="d">无</div></div>'));
   }
   if(FILT.judge.ref){
     parts.push(`<div class="struct-h">超出参考</div>`+(refRows.length?refRows.map(labLine).join(''):'<div class="cc"><div class="d">无</div></div>'));
@@ -2013,26 +2239,59 @@ function matchOne(v,r){
   if(r.op==='≤') return n<=a;
   return n===a;
 }
-function matchRules(p, rules){
+function matchRules(p, rules, fieldJoin){
   if(!rules||!rules.length) return false;
   const fields=[...new Set(rules.map(r=>r.field))];
-  return fields.every(f=>rules.filter(r=>r.field===f).some(r=>matchOne(personVal(p,f), r)));
+  const hits=fields.map(f=>rules.filter(r=>r.field===f).some(r=>matchOne(personVal(p,f), r)));
+  return fieldJoin==='or'?hits.some(Boolean):hits.every(Boolean);
 }
-function ruleHits(rules){
+function ruleHits(rules, fieldJoin){
   const lines=myLines();
-  return Q.filter(p=>p.source!=='apply' && lines.includes(p.org) && orderOf(p) && matchRules(p, rules));
+  return Q.filter(p=>p.source!=='apply' && lines.includes(p.org) && orderOf(p) && matchRules(p, rules, fieldJoin));
+}
+const FIELD_COL={
+  '客群来源':'seg','加项活跃度':'active','单位性质':'org_type','消费等级':'tier',
+  '本次到检金额':'pkg_amt','本次加项金额':'addon_amt','历史加项金额':'hist_addon',
+  '历史到检次数':'visits','阳性指标数':'pos_cnt'
+};
+const OP_SQL={'>':'>','≥':'>=','<':'<','≤':'<=','=':'='};
+function reEsc(s){return String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+function escHtml(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+function compileCohortQuery(rules, fieldJoin){
+  const order=[], groups={};
+  (rules||[]).forEach(r=>{
+    if(!groups[r.field]){ groups[r.field]=[]; order.push(r.field); }
+    groups[r.field].push(r);
+  });
+  const atoms=order.map(f=>{
+    const meta=TAGS[f]||{type:'enum'};
+    const col=FIELD_COL[f]||f;
+    const rs=groups[f];
+    if(meta.type==='enum'){
+      const vals=[...new Set(rs.map(r=>r.val).filter(v=>v!=null&&v!==''))];
+      if(!vals.length) return '';
+      return col+" REGEXP '^("+vals.map(reEsc).join('|')+")$'";
+    }
+    const parts=rs.map(r=>col+' '+(OP_SQL[r.op]||'>=')+' '+(+r.amt||0));
+    return parts.length>1?'('+parts.join(' OR ')+')':parts[0];
+  }).filter(Boolean);
+  const join=fieldJoin==='or'?' OR ':' AND ';
+  return 'WHERE order_id IS NOT NULL AND ('+(atoms.join(join)||'1 = 0')+')';
 }
 function screenRows(){
   const lines=myLines();
+  const name=document.getElementById('scName')?scName.value.trim():'';
   const src=document.getElementById('scSrc')?scSrc.value:'';
   const seg=document.getElementById('scSeg')?scSeg.value:'';
   const proj=document.getElementById('scProj')?scProj.value:'';
   const org=document.getElementById('scOrg')?scOrg.value:'';
   const tier=document.getElementById('scTier')?scTier.value:'';
   const act=document.getElementById('scAct')?scAct.value:'';
-  const rules=(OPS_TG.find(r=>r.id==='hb')||{rules:[]}).rules;
+  const hb=OPS_TG.find(r=>r.id==='hb')||{rules:[],fieldJoin:'and'};
+  const rules=hb.rules, fieldJoin=hb.fieldJoin;
   return Q.filter(p=>{
     if(!lines.includes(p.org)) return false;
+    if(name && !p.name.includes(name)) return false;
     if(src && p.source!==src) return false;
     if(seg && p.seg!==seg) return false;
     if(proj && p.projSrc!==proj) return false;
@@ -2040,13 +2299,13 @@ function screenRows(){
     if(tier && p.tier!==tier) return false;
     if(act && p.active!==act) return false;
     if(p.source==='apply') return true;
-    return !!orderOf(p) && matchRules(p, rules);
+    return !!orderOf(p) && matchRules(p, rules, fieldJoin);
   });
 }
 function b2cPool(){
-  const rules=(OPS_TG.find(r=>r.id==='hb')||{rules:[]}).rules;
+  const hb=OPS_TG.find(r=>r.id==='hb')||{rules:[],fieldJoin:'and'};
   const lines=myLines();
-  return Q.filter(p=>p.source!=='apply' && lines.includes(p.org) && orderOf(p) && matchRules(p, rules));
+  return Q.filter(p=>p.source!=='apply' && lines.includes(p.org) && orderOf(p) && matchRules(p, hb.rules, hb.fieldJoin));
 }
 const OMS_SHIELD=new Set();
 function syncOmsShield(){
@@ -2061,32 +2320,133 @@ function renderScreen(){
   if(!document.getElementById('scBody')) return;
   const rows=screenRows();
   scCnt.textContent=rows.length;
-  pageKeep('sc', [scSrc.value,scSeg.value,scProj.value,scOrg.value,scTier.value,scAct.value].join('|'));
-  const htmls=rows.map(r=>{
-    const od=orderOf(r);
-    const ap=r.appt?(r.appt.date+' '+r.appt.slot):'<span class="tag gray">未预约</span>';
-    const mat=r.source==='apply'
-      ? (r.files.map(f=>`<div style="font-size:11px">${f}</div>`).join(''))+`<label class="btn ghost sm" style="cursor:pointer;margin-top:4px">上传材料<input type="file" accept=".pdf,application/pdf" multiple style="display:none" onchange="uploadMat(${r.id},this)"></label>`
-      : '<span style="color:var(--muted)">—</span>';
-    return `<tr>
-      <td><b>${r.name}</b></td><td>${r.sex} / ${r.age}</td><td>${r.seg}</td><td>${r.org}</td>
-      <td>${od?od.no:'<span style="color:var(--muted)">—</span>'}</td><td>${od?od.date:'<span style="color:var(--muted)">—</span>'}</td>
-      <td>${r.pkgAmt?yuan(r.pkgAmt):'—'}</td><td>${r.addonAmt?yuan(r.addonAmt):'—'}</td>
-      <td>${r.source==='apply'?'<span class="tag warn">主动申请</span>':'<span class="tag">分院到检B2C</span>'}</td>
-      <td>${ap}</td><td>${mat}</td>
-      <td style="white-space:nowrap">
+  const showMat=scSrc.value==='apply';
+  scMatTh.style.display=showMat?'':'none';
+  pageKeep('sc', [scName.value,scSrc.value,scSeg.value,scProj.value,scOrg.value,scTier.value,scAct.value].join('|'));
+  const htmls=rows.map(r=>`<tr>${screenCells(r, showMat)}<td style="white-space:nowrap">
         <button class="btn ghost sm" onclick="openCard(${r.id})">客户卡</button>
         <button class="btn or sm" onclick="openPush(${r.id})">推送报告解读</button>
-      </td>
-    </tr>`;
-  });
-  const pg=paintPage('sc', htmls, '<tr><td colspan="12">当前规则和检线下没有客户</td></tr>');
+      </td></tr>`);
+  const pg=paintPage('sc', htmls, `<tr><td colspan="${showMat?12:11}">当前规则和检线下没有客户</td></tr>`);
   scBody.innerHTML=pg.body; scPager.innerHTML=pg.pager;
   syncOmsShield();
 }
+function screenCells(r, showMat){
+  const od=orderOf(r);
+  const ap=r.appt?(r.appt.date+' '+r.appt.slot):'<span class="tag gray">未预约</span>';
+  const mat=r.source==='apply'
+    ? (r.files.map(f=>`<div style="font-size:11px">${f}</div>`).join(''))+`<label class="btn ghost sm" style="cursor:pointer;margin-top:4px">上传材料<input type="file" accept=".pdf,application/pdf" multiple style="display:none" onchange="uploadMat(${r.id},this)"></label>`
+    : '<span style="color:var(--muted)">—</span>';
+  return `<td><b>${r.name}</b></td><td>${r.sex} / ${r.age}</td><td>${r.seg}</td><td>${r.org}</td>
+      <td>${od?od.no:'<span style="color:var(--muted)">—</span>'}</td><td>${od?od.date:'<span style="color:var(--muted)">—</span>'}</td>
+      <td>${r.pkgAmt?yuan(r.pkgAmt):'—'}</td><td>${r.addonAmt?yuan(r.addonAmt):'—'}</td>
+      <td>${r.source==='apply'?'<span class="tag warn">主动申请</span>':'<span class="tag">分院到检B2C</span>'}</td>
+      <td>${ap}</td>${showMat?`<td>${mat}</td>`:''}`;
+}
+const ME='吴经理';
+let OP_LOGS=[
+  {at:'2026-10-20 18:12:04', op:'吴经理', name:'王雅琴', card:'IK202600183', act:'推送', detail:'预约 2026-10-21 09:00–10:00'},
+  {at:'2026-10-20 18:16:41', op:'吴经理', name:'周建国', card:'IK202601033', act:'推送', detail:'预约 2026-10-21 14:00–15:00'},
+  {at:'2026-10-20 17:02:11', op:'李倩', name:'韩雪', card:'IK202601802', act:'推送', detail:'预约 2026-10-22 10:00–11:00'}
+];
+const OP_DB_KEY='hir.op_logs';
+function loadOpDb(){
+  try{
+    const raw=localStorage.getItem(OP_DB_KEY);
+    const rows=raw?JSON.parse(raw):null;
+    if(Array.isArray(rows)&&rows.length) OP_LOGS=rows;
+  }catch(e){}
+}
+function saveOpDb(){
+  try{ localStorage.setItem(OP_DB_KEY, JSON.stringify(OP_LOGS)); }catch(e){}
+}
+loadOpDb();
+function stamp(){
+  const d=new Date();
+  const p=n=>String(n).padStart(2,'0');
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+}
+function logOp(act, r, detail){
+  OP_LOGS.unshift({at:stamp(), op:ME, name:r?r.name:'—', card:r?r.card:'—', act, detail});
+  saveOpDb();
+}
+function readCount(r){
+  return LOGS.filter(x=>x.card===r.card).length;
+}
+function apptEnd(r){
+  if(!r.appt||!r.appt.date) return null;
+  const parts=String(r.appt.slot||'').split('–');
+  const end=(parts[1]||'').trim()||'23:59';
+  const d=new Date(r.appt.date+'T'+end+':00');
+  return isNaN(d.getTime())?new Date(r.appt.date+'T23:59:00'):d;
+}
+function serviceStatus(r){
+  const n=readCount(r);
+  if(n>1) return {text:'二次解读', late:false};
+  if(n===1) return {text:'已完成', late:false};
+  const end=apptEnd(r);
+  if(end && Date.now()>end.getTime()) return {text:'解读逾期', late:true};
+  return {text:'待服务', late:false};
+}
+function renderPushed(){
+  if(!document.getElementById('psBody')) return;
+  const lines=myLines();
+  const name=psName.value.trim(), src=psSrc.value, seg=psSeg.value, proj=psProj.value, org=psOrg.value, tier=psTier.value, act=psAct.value;
+  const rows=Q.filter(p=>{
+    if(!p.appt) return false;
+    if(!lines.includes(p.org)) return false;
+    if(name && !p.name.includes(name)) return false;
+    if(src && p.source!==src) return false;
+    if(seg && p.seg!==seg) return false;
+    if(proj && p.projSrc!==proj) return false;
+    if(org && p.org!==org) return false;
+    if(tier && p.tier!==tier) return false;
+    if(act && p.active!==act) return false;
+    return true;
+  });
+  const showMat=psSrc.value==='apply';
+  psMatTh.style.display=showMat?'':'none';
+  psCnt.textContent=rows.length;
+  pageKeep('ps', [name,src,seg,proj,org,tier,act].join('|'));
+  const htmls=rows.map(r=>{
+    const st=serviceStatus(r);
+    return `<tr>${screenCells(r, showMat)}<td class="${st.late?'svc-late':''}">${st.text}</td><td style="white-space:nowrap">
+        <button class="btn ghost sm" onclick="openCard(${r.id})">客户卡</button>
+        <button class="btn ghost sm" onclick="returnPush(${r.id})">退回</button>
+      </td></tr>`;
+  });
+  const pg=paintPage('ps', htmls, `<tr><td colspan="${showMat?13:12}">还没有已推送客户</td></tr>`);
+  psBody.innerHTML=pg.body; psPager.innerHTML=pg.pager;
+}
+function renderOpLog(){
+  const rows=OP_LOGS.filter(x=>x.op===ME);
+  olBan.textContent='当前登录人 '+ME+'。只展示本人的推送、退回和导出，其他人的记录不在此列表。';
+  pageKeep('ol', rows.map(x=>x.at+x.act).join('|'));
+  const tag=act=>act==='退回'?'<span class="tag warn">退回</span>':(act==='导出'?'<span class="tag">导出</span>':'<span class="tag ok">推送</span>');
+  const htmls=rows.map(x=>`<tr>
+    <td>${x.at}</td><td>${x.op}</td><td>${x.name}</td><td>${x.card}</td>
+    <td>${tag(x.act)}</td>
+    <td>${x.detail}</td>
+  </tr>`);
+  const pg=paintPage('ol', htmls, '<tr><td colspan="6">暂无本人操作记录</td></tr>');
+  olBody.innerHTML=pg.body; olPager.innerHTML=pg.pager;
+}
+function returnPush(id){
+  const r=Q.find(x=>x.id===id);
+  if(!r||!r.appt){ toast('该客户当前没有推送预约','warn'); return; }
+  const slot=r.appt.date+' '+r.appt.slot;
+  r.appt=null;
+  logOp('退回', r, '从高客解读列表退回，原预约 '+slot);
+  renderScreen(); renderPushed(); renderQueue(); initPatients();
+  toast('已退回 '+r.name+'，已向 OMS 发送退回通知');
+}
 function openCard(id){
   const r=Q.find(x=>x.id===id);
-  p0List.style.display='none';
+  const pane=document.querySelector('.pane.on');
+  CARD_FROM=pane?pane.id:'p0';
+  const list=document.getElementById(CARD_FROM==='p8'?'p8List':'p0List');
+  if(list) list.style.display='none';
+  if(pane) pane.appendChild(p0Card);
   p0Card.style.display='';
   cardTitle.textContent=r.name+' · 客户卡';
   cardPush.dataset.id=id;
@@ -2096,7 +2456,7 @@ function openCard(id){
     ['本次加项价格', r.addonAmt?yuan(r.addonAmt):'—'],
     ['历史加项金额', yuan(r.histAddon)],
     ['历史到检次数', r.visits+' 次'],
-    ['联系电话', r.tel],
+    ['联系电话', r.tel+' <button type="button" class="btn ghost sm" onclick="copyTel('+r.id+')">复制号码</button>'],
     ['单位', r.company],
     ['加项活跃度'+infoTip('act'), r.active],
     ['来源', r.source==='apply'?'主动申请':'分院到检B2C'],
@@ -2110,6 +2470,13 @@ function openCard(id){
   const visits=HIST_VISITS[r.id]||[];
   cardVisits.innerHTML=visits.length?visits.map((v,i)=>`<div class="vcard" onclick="openHistVisit(${r.id},${i})"><b>${v.date}</b><span>${v.org} · 阳性 ${v.abn.length} 项</span></div>`).join(''):'<span style="font-size:12px;color:var(--muted)">暂无历史到检阳性报告</span>';
   cardFiles.innerHTML=r.source!=='apply'?'':`<h3 class="sec">补充材料</h3><div style="font-size:12px;margin-bottom:6px">${r.files.length?r.files.join('、'):'尚未上传。请在客户筛选列表上传 PDF。'}</div>`;
+}
+let CARD_FROM='p0';
+function closeCard(){
+  p0Card.style.display='none';
+  const list=document.getElementById(CARD_FROM==='p8'?'p8List':'p0List');
+  if(list) list.style.display='';
+  if(CARD_FROM==='p8') renderPushed(); else renderScreen();
 }
 const HIST_FILT={abn:true,ref:true,best:true,calc:true,indep:true};
 let HIST_CUR=null;
@@ -2141,7 +2508,24 @@ function renderHistBody(){
   if(HIST_FILT.indep) parts.push(`<div class="struct-h">独立报告指标</div>`+(indep.length?indep.map(x=>`<div class="cc"><div class="k">${x.from}</div><div class="t">${x.name}　${x.val}</div><div class="d">${x.note}</div></div>`).join(''):'<div class="cc"><div class="d">暂无独立报告回收指标</div></div>'));
   histBd.innerHTML=bar+(parts.length?parts.join(''):'<p style="font-size:12px;color:var(--muted)">未选中数据类型。</p>');
 }
-function closeCard(){ p0Card.style.display='none'; p0List.style.display=''; renderScreen(); }
+function copyTel(id){
+  const r=Q.find(x=>x.id===id);
+  const t=r?r.tel:'';
+  const done=()=>toast('已复制号码 '+t);
+  const fallback=()=>{
+    const ta=document.createElement('textarea');
+    ta.value=t; document.body.appendChild(ta); ta.select();
+    window.__copyOk=true;
+    try{ document.execCommand('copy'); done(); }catch(e){ toast('复制失败','warn'); }
+    window.__copyOk=false;
+    ta.remove();
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(done).catch(fallback);
+    return;
+  }
+  fallback();
+}
 function uploadMat(id, inp){
   const files=[...(inp.files||[])];
   if(!files.length) return;
@@ -2178,8 +2562,9 @@ function confirmPush(){
   if(!APPT_SLOT){ toast('请选择时间段','warn'); return; }
   const r=Q.find(x=>x.id===APPT_ID);
   r.appt={date:apptDate.value, slot:APPT_SLOT};
+  logOp('推送', r, '预约 '+r.appt.date+' '+r.appt.slot);
   mdAppt.classList.remove('on');
-  renderScreen(); renderQueue(); initPatients();
+  renderScreen(); renderPushed(); renderQueue(); initPatients();
   toast(r.appt.date===LOGIN_DAY
     ?('已推送。'+r.name+' 预约 '+r.appt.date+' '+r.appt.slot+'，已进入当日高客解读列表')
     :('已预约 '+r.appt.date+' '+r.appt.slot+'。不是登录当日，不会进入今日高客解读列表'));
@@ -2209,11 +2594,11 @@ function baseRules(pkg, addon){
   ];
 }
 let OPS_TG=[
-  {id:'hb',name:'华北区',op:'李倩',at:'2026-10-14 16:20',st:'草稿',push:'未推送',arrived:18640,goalRead:1491,actPool:890,est:3,rules:baseRules(3000,800)},
-  {id:'hd',name:'华东区',op:'周岚',at:'2026-10-09 10:02',st:'已推送屏蔽',push:'已屏蔽',arrived:21420,goalRead:1285,actPool:760,est:4,rules:baseRules(3500,1000)},
-  {id:'hn',name:'华南区',op:'陈珂',at:'2026-10-12 11:40',st:'区域已审核',push:'未推送',arrived:15280,goalRead:1070,actPool:640,est:3,rules:baseRules(3000,800)},
-  {id:'xn',name:'西南区',op:'马宁',at:'2026-10-13 15:06',st:'待区域审核',push:'未推送',arrived:9860,goalRead:789,actPool:520,est:2,rules:baseRules(2800,600)},
-  {id:'hz',name:'华中区',op:'何敏',at:'2026-10-11 18:20',st:'已推送屏蔽',push:'已屏蔽',arrived:12150,goalRead:911,actPool:580,est:2,rules:baseRules(3000,800)}
+  {id:'hb',name:'华北区',op:'李倩',at:'2026-10-14 16:20',st:'草稿',push:'未推送',arrived:18640,goalRead:1491,actPool:890,est:3,fieldJoin:'and',rules:baseRules(3000,800)},
+  {id:'hd',name:'华东区',op:'周岚',at:'2026-10-09 10:02',st:'已推送屏蔽',push:'已屏蔽',arrived:21420,goalRead:1285,actPool:760,est:4,fieldJoin:'and',rules:baseRules(3500,1000)},
+  {id:'hn',name:'华南区',op:'陈珂',at:'2026-10-12 11:40',st:'区域已审核',push:'未推送',arrived:15280,goalRead:1070,actPool:640,est:3,fieldJoin:'and',rules:baseRules(3000,800)},
+  {id:'xn',name:'西南区',op:'马宁',at:'2026-10-13 15:06',st:'待区域审核',push:'未推送',arrived:9860,goalRead:789,actPool:520,est:2,fieldJoin:'and',rules:baseRules(2800,600)},
+  {id:'hz',name:'华中区',op:'何敏',at:'2026-10-11 18:20',st:'已推送屏蔽',push:'已屏蔽',arrived:12150,goalRead:911,actPool:580,est:2,fieldJoin:'and',rules:baseRules(3000,800)}
 ];
 const OPS_ACT={
   hb:{B2C:{read:980,conv:310},ACT:{read:498,conv:71}},
@@ -2276,7 +2661,7 @@ function num(n){return (n||0).toLocaleString('zh-CN');}
 function yuan(n){return '¥'+num(n);}
 function pct1(n){return (n||0).toFixed(1)+'%';}
 function rag(v){return v>=100?'ok':v>=80?'mid':'bad';}
-function hitOf(row){return row.id==='hb'?ruleHits(row.rules).length:(row.est||0);}
+function hitOf(row){return row.id==='hb'?ruleHits(row.rules, row.fieldJoin).length:(row.est||0);}
 function curTg(){return OPS_TG.find(r=>r.id===tgRegion.value)||OPS_TG[0];}
 function mineTg(row){return row.id==='hb';}
 function tgShort(st){return {草稿:'草稿','待区域审核':'待审核','区域已审核':'已审核','已推送屏蔽':'已屏蔽'}[st]||st;}
@@ -2296,15 +2681,18 @@ function ensureOps(){
   pgRegion.insertAdjacentHTML('beforeend',opts);
   adRegion.insertAdjacentHTML('beforeend',opts);
 }
-function ruleText(rules){
-  const enums={}, nums=[];
+function ruleText(rules, fieldJoin){
+  const order=[], groups={};
   (rules||[]).forEach(r=>{
-    if((TAGS[r.field]||{}).type==='enum'){
-      enums[r.field]=enums[r.field]||[];
-      if(r.val) enums[r.field].push(r.val);
-    }else nums.push(r.field+' '+r.op+' '+num(r.amt)+'元');
+    if(!groups[r.field]){ groups[r.field]=[]; order.push(r.field); }
+    groups[r.field].push(r);
   });
-  return Object.keys(enums).map(k=>k+'＝'+enums[k].join('/')).concat(nums).join('；')||'—';
+  const parts=order.map(f=>{
+    const rs=groups[f];
+    if((TAGS[f]||{}).type==='enum') return f+'＝'+rs.map(r=>r.val).filter(Boolean).join('/');
+    return rs.map(r=>r.field+' '+r.op+' '+num(r.amt)+'元').join(' 或 ');
+  });
+  return parts.join(fieldJoin==='or'?' 或 ':' 且 ')||'—';
 }
 function paintTgHead(row){
   const set=(id,v)=>{const n=document.getElementById(id); if(n) n.textContent=v;};
@@ -2326,7 +2714,9 @@ function paintTgHead(row){
   dis('tgReject', !(own&&row.st==='待区域审核'));
   dis('tgPush', !(own&&row.st==='区域已审核'));
   const box=document.getElementById('calc-RK');
-  if(box) box.innerHTML='健康咨询师推送解读前，圈定范围取预约单内客户，再套用字段规则。当前检线命中 <b>'+num(hitOf(row))+'</b> 人。同一字段多条为或，不同字段为且。';
+  if(box) box.innerHTML='健康咨询师推送解读前，圈定范围取预约单内客户，再套用字段规则。当前检线命中 <b>'+num(hitOf(row))+'</b> 人。同一字段多条为或，不同字段为'+(row.fieldJoin==='or'?'或':'且')+'。';
+  const expr=document.getElementById('cohortExpr');
+  if(expr) expr.textContent=compileCohortQuery(row.rules, row.fieldJoin);
   if(document.getElementById('opsRegionName')) opsRegionName.textContent=row.name;
   const period=document.getElementById('tgPeriod');
   if(document.getElementById('opsPeriodLabel')) opsPeriodLabel.textContent=period?period.value:'2026年10月';
@@ -2338,7 +2728,7 @@ function renderTargetTable(){
     return `<tr>
       <td><b>${r.name}</b></td>
       <td>${num(r.arrived)}</td>
-      <td style="font-size:11px">${ruleText(r.rules)}</td>
+      <td style="font-size:11px">${ruleText(r.rules, r.fieldJoin)}</td>
       <td>${num(hitOf(r))}</td>
       <td>${tgTag(r.st)}</td>
       <td>${shield}</td>
@@ -2346,37 +2736,59 @@ function renderTargetTable(){
     </tr>`;
   }).join('');
 }
-function ruleEditor(rules, dis){
-  const rows=rules.map((r,i)=>{
-    const meta=TAGS[r.field]||{type:'enum',options:[]};
-    const fields=Object.keys(TAGS).map(f=>`<option ${f===r.field?'selected':''}>${f}</option>`).join('');
-    let ctrl='';
-    if(meta.type==='enum'){
-      ctrl=`<select ${dis} onchange="onRule(${i},'val',this.value)">`+meta.options.map(o=>`<option ${o===r.val?'selected':''}>${o}</option>`).join('')+`</select>`;
-    }else{
-      const ops=['>','≥','<','≤','='].map(o=>`<option ${o===r.op?'selected':''}>${o}</option>`).join('');
-      ctrl=`<select ${dis} onchange="onRule(${i},'op',this.value)">${ops}</select>
-        <input type="number" min="0" value="${r.amt||0}" ${dis} style="width:110px" oninput="onRule(${i},'amt',this.value)"> <span style="font-size:12px;color:var(--muted)">元</span>`;
-    }
-    return `<div class="rulebox">
-      <select ${dis} onchange="onRule(${i},'field',this.value)">${fields}</select>
-      ${ctrl}
-      <button class="btn ghost sm" ${dis} onclick="delCohortRule(${i})">删除</button>
+function ruleRow(r, i, dis){
+  const meta=TAGS[r.field]||{type:'enum',options:[]};
+  const fields=Object.keys(TAGS).map(f=>`<option ${f===r.field?'selected':''}>${f}</option>`).join('');
+  let ctrl='';
+  if(meta.type==='enum'){
+    ctrl=`<select ${dis} onchange="onRule(${i},'val',this.value)">`+meta.options.map(o=>`<option ${o===r.val?'selected':''}>${o}</option>`).join('')+`</select>`;
+  }else{
+    const ops=['>','≥','<','≤','='].map(o=>`<option ${o===r.op?'selected':''}>${o}</option>`).join('');
+    ctrl=`<select ${dis} onchange="onRule(${i},'op',this.value)">${ops}</select>
+      <input type="number" min="0" value="${r.amt||0}" ${dis} style="width:110px" oninput="onRule(${i},'amt',this.value)"> <span style="font-size:12px;color:var(--muted)">元</span>`;
+  }
+  return `<div class="rulebox">
+    <select ${dis} onchange="onRule(${i},'field',this.value)">${fields}</select>
+    ${ctrl}
+    <button class="btn ghost sm" ${dis} onclick="delCohortRule(${i})">删除</button>
+  </div>`;
+}
+function ruleEditor(rules, dis, fieldJoin){
+  const join=fieldJoin==='or'?'or':'and';
+  const order=[], groups={};
+  rules.forEach((r,i)=>{
+    if(!groups[r.field]){ groups[r.field]=[]; order.push(r.field); }
+    groups[r.field].push({r,i});
+  });
+  const joinWord=join==='or'?'或':'且';
+  const rows=order.map((f,gi)=>groups[f].map((item,ki)=>{
+    const mark=ki?'<div class="rule-join">或</div>':(gi?'<div class="rule-join">'+joinWord+'</div>':'');
+    return mark+ruleRow(item.r, item.i, dis);
+  }).join('')).join('');
+  return `<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+      <span style="font-size:12px">不同字段之间</span>
+      <select ${dis} onchange="setFieldJoin(this.value)">
+        <option value="and" ${join==='and'?'selected':''}>且</option>
+        <option value="or" ${join==='or'?'selected':''}>或</option>
+      </select>
+      <span style="font-size:11px;color:var(--muted)">同一字段的多条取值固定为「或」，一次圈定里的不同字段共用上面这一种关系</span>
+    </div>`+rows+`<button class="btn ghost sm" ${dis} onclick="addCohortRule()">新增字段规则</button>
+    <div class="rule-expr"><b>后端查询表达式</b>
+      <div style="font-size:11px;color:var(--muted);margin-top:2px">只读。枚举字段编译为正则，数值字段保留比较符，因为「金额 ≥ 3000」不能写成正确的正则。字段之间使用当前的「${joinWord}」。</div>
+      <pre id="cohortExpr">${escHtml(compileCohortQuery(rules, join))}</pre>
     </div>`;
-  }).join('');
-  return rows+`<button class="btn ghost sm" ${dis} onclick="addCohortRule()">新增字段规则</button>`;
 }
 function renderTarget(){
   ensureOps();
   const row=curTg();
-  if(TG_BUILT!==row.id+row.st+ruleText(row.rules)){
-    TG_BUILT=row.id+row.st+ruleText(row.rules);
+  if(TG_BUILT!==row.id+row.st+row.fieldJoin+ruleText(row.rules, row.fieldJoin)){
+    TG_BUILT=row.id+row.st+row.fieldJoin+ruleText(row.rules, row.fieldJoin);
     const locked=!(mineTg(row)&&row.st==='草稿');
     const dis=locked?'disabled':'';
     tgSegs.innerHTML=`<div class="seg" style="grid-column:1/-1">
         <h4>解读客群<span class="tier RK">字段规则</span></h4>
         <div class="def">健康咨询师推送解读任务之前，先取预约单内客户，再用客户标签和金额区间圈定。默认包含客群来源、本次到检金额、本次加项金额。没有预约单的客户不计入命中。主动申请不在本页配置。</div>
-        <div style="margin-top:8px">${ruleEditor(row.rules, dis)}</div>
+        <div style="margin-top:8px">${ruleEditor(row.rules, dis, row.fieldJoin)}</div>
         <div class="calc" id="calc-RK"></div>
       </div>`;
   }
@@ -2399,6 +2811,14 @@ function onRule(i,key,val){
   }else rule[key]=val;
   paintTgHead(row);
   renderTargetTable();
+  renderScreen();
+}
+function setFieldJoin(v){
+  const row=curTg();
+  if(!mineTg(row)||row.st!=='草稿') return;
+  row.fieldJoin=v==='or'?'or':'and';
+  TG_BUILT='';
+  renderTarget();
   renderScreen();
 }
 function addCohortRule(){
@@ -2514,24 +2934,50 @@ function zipStore(files){
   ev.setUint32(12,cenSize,true); ev.setUint32(16,offset,true);
   return new Blob([...chunks, ...central, end], {type:'application/zip'});
 }
-function downloadApplyTpl(){
-  const headers=['分院','体检号','客户姓名','性别','单位','年龄','客户电话'];
-  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-  const cols='ABCDEFG';
-  const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData><row r="1">${headers.map((h,i)=>`<c r="${cols[i]}1" t="inlineStr"><is><t>${esc(h)}</t></is></c>`).join('')}</row></sheetData></worksheet>`;
-  const blob=zipStore({
+function xlsxBlob(sheetName, sheet){
+  return zipStore({
     '[Content_Types].xml':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',
     '_rels/.rels':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
-    'xl/workbook.xml':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="客户名单" sheetId="1" r:id="rId1"/></sheets></workbook>',
+    'xl/workbook.xml':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="'+sheetName+'" sheetId="1" r:id="rId1"/></sheets></workbook>',
     'xl/_rels/workbook.xml.rels':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>',
     'xl/worksheets/sheet1.xml':sheet
   });
+}
+function downloadBlob(blob, name){
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
-  a.download='客户名单导入模板.xlsx';
+  a.download=name;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+}
+function sheetOf(rows){
+  const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const col=n=>{ let s=''; n+=1; while(n){ const m=(n-1)%26; s=String.fromCharCode(65+m)+s; n=Math.floor((n-1)/26); } return s; };
+  const body=rows.map((row,ri)=>`<row r="${ri+1}">${row.map((c,ci)=>`<c r="${col(ci)}${ri+1}" t="inlineStr"><is><t>${esc(c)}</t></is></c>`).join('')}</row>`).join('');
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${body}</sheetData></worksheet>`;
+}
+function downloadApplyTpl(){
+  const headers=['分院','体检号','客户姓名','性别','单位','年龄','客户电话'];
+  const blob=xlsxBlob('客户名单', sheetOf([headers]));
+  downloadBlob(blob, '客户名单导入模板.xlsx');
+}
+function exportScreen(){
+  const rows=screenRows();
+  if(!rows.length){ toast('当前没有可导出的客户','warn'); return; }
+  const showMat=scSrc.value==='apply';
+  const headers=['客户','性别','年龄','客群','本次检线','预约单号','预约到检','套餐价','本次加项','来源','解读预约'];
+  if(showMat) headers.push('材料');
+  const data=[headers].concat(rows.map(r=>{
+    const od=orderOf(r);
+    const line=[r.name,r.sex,r.age,r.seg,r.org,od?od.no:'',od?od.date:'',r.pkgAmt?yuan(r.pkgAmt):'',r.addonAmt?yuan(r.addonAmt):'',r.source==='apply'?'主动申请':'分院到检B2C',r.appt?(r.appt.date+' '+r.appt.slot):'未预约'];
+    if(showMat) line.push((r.files||[]).join('、'));
+    return line;
+  }));
+  const fname='客户筛选列表.xlsx';
+  downloadBlob(xlsxBlob('客户列表', sheetOf(data)), fname);
+  logOp('导出', null, '导出客户列表 '+rows.length+' 条，文件 '+fname);
+  toast('已导出 '+rows.length+' 条，操作已写入日志');
 }
 function nowStamp(){
   const d=new Date();
@@ -2639,12 +3085,12 @@ function renderAddon(){
 
 /* ---------------- 解读规则配置 ---------------- */
 const AICFG=[
-  {lid:"099",id:"O-099",nm:"爱康门诊 北京建国门",tp:"代谢管理",on:true,tpl:"v2.1",gd:true,op:"吴瑶",t:"2026-03-17 10:18:50"},
-  {lid:"100",id:"O-100",nm:"爱康门诊 北京建国门 VIP",tp:"综合健康管理",on:true,tpl:"v2.1",gd:true,op:"吴瑶",t:"2026-03-17 10:18:53"},
-  {lid:"106",id:"O-106",nm:"爱康门诊 北京香山公园",tp:"综合健康管理",on:false,tpl:"v2.0",gd:true,op:"吴瑶",t:"2025-06-11 10:32:57"},
-  {lid:"360",id:"O-360",nm:"爱康君安 北京亦庄医疗中心",tp:"代谢管理",on:true,tpl:"v2.1",gd:true,op:"吴瑶",t:"2026-03-17 10:19:42"},
-  {lid:"751",id:"O-751",nm:"爱康门诊 朝阳天桥光耀东方",tp:"心脑血管",on:false,tpl:"v2.0",gd:true,op:"吴瑶",t:"2025-06-11 10:32:57"},
-  {lid:"787",id:"O-787",nm:"爱康门诊 北京顺平",tp:"综合健康管理",on:false,tpl:"v2.0",gd:true,op:"吴瑶",t:"2025-06-11 10:32:57"}
+  {lid:"099",id:"O-099",nm:"爱康门诊 北京建国门",tp:"代谢管理",on:true,tpl:"v2.1",gd:true,op:"吴经理",t:"2026-03-17 10:18:50"},
+  {lid:"100",id:"O-100",nm:"爱康门诊 北京建国门 VIP",tp:"综合健康管理",on:true,tpl:"v2.1",gd:true,op:"吴经理",t:"2026-03-17 10:18:53"},
+  {lid:"106",id:"O-106",nm:"爱康门诊 北京香山公园",tp:"综合健康管理",on:false,tpl:"v2.0",gd:true,op:"吴经理",t:"2025-06-11 10:32:57"},
+  {lid:"360",id:"O-360",nm:"爱康君安 北京亦庄医疗中心",tp:"代谢管理",on:true,tpl:"v2.1",gd:true,op:"吴经理",t:"2026-03-17 10:19:42"},
+  {lid:"751",id:"O-751",nm:"爱康门诊 朝阳天桥光耀东方",tp:"心脑血管",on:false,tpl:"v2.0",gd:true,op:"吴经理",t:"2025-06-11 10:32:57"},
+  {lid:"787",id:"O-787",nm:"爱康门诊 北京顺平",tp:"综合健康管理",on:false,tpl:"v2.0",gd:true,op:"吴经理",t:"2025-06-11 10:32:57"}
 ];
 const XUANHU=[
   {abn:"YXZBYC",abnNm:"炎性指标异常",dx:"2.1.2.77",dxNm:"超敏C反应蛋白增高",t:"2026-08-21 18:46:30"},
@@ -3357,10 +3803,218 @@ function savePerm(){
   if(!p) return;
   p.lines=draftLines.slice();
   p.at=nowStamp();
+  const u=SYS_USERS.find(x=>x.name===permEdit);
+  if(u){ u.lines=p.lines; u.at=p.at; }
   mdL.classList.remove('on');
-  renderPerm();
+  if(document.getElementById('pmBody')) renderPerm();
+  if(document.getElementById('userBody') && document.getElementById('s3').classList.contains('on')) renderUsers();
   if(p.name==='张明'){fillOrgFilter(); renderScreen(); renderQueue(); initPatients();}
   toast(p.name+' 的检线权限已保存');
+}
+
+const MENU_TREE=[
+  {name:'高客筛选',type:'菜单',sort:0,path:'/screen',comp:'/',st:'有效',open:true,children:[
+    {name:'客户筛选与推送',type:'菜单',sort:1,path:'/screen/filter-push',comp:'screen/FilterPush/Index',st:'有效'},
+    {name:'已推送服务列表',type:'菜单',sort:2,path:'/screen/pushed',comp:'screen/Pushed/Index',st:'有效'},
+    {name:'操作日志',type:'菜单',sort:3,path:'/screen/oplog',comp:'screen/OpLog/Index',st:'有效'}
+  ]},
+  {name:'报告解读作业',type:'菜单',sort:1,path:'/report',comp:'/',st:'有效',open:true,children:[
+    {name:'高客解读列表',type:'菜单',sort:0,path:'/report/premium-list',comp:'report/PremiumList/Index',st:'有效'},
+    {name:'客户报告助手',type:'菜单',sort:0,path:'/report/assistant',comp:'report/Assistant/Index',st:'有效'},
+    {name:'AI助手',type:'菜单',sort:0,path:'/report/ai-assistant',comp:'report/AiAssistant/Index',st:'有效'},
+    {name:'推荐&转化话术',type:'菜单',sort:0,path:'/report/script',comp:'report/Script/Index',st:'有效'},
+    {name:'添加解读记录',type:'菜单',sort:0,path:'/report/add-record',comp:'report/AddRecord/Index',st:'有效'},
+    {name:'电话外呼记录',type:'菜单',sort:7,path:'/report/callrecord',comp:'/report/call-record/Index',st:'有效'}
+  ]},
+  {name:'目标与绩效',type:'菜单',sort:1,path:'/',comp:'/',st:'有效',open:true,children:[
+    {name:'客群目标设定',type:'菜单',sort:1,path:'/goal/CohortTarget',comp:'/goal/CohortTarget',st:'有效'},
+    {name:'解读与分源转化',type:'菜单',sort:2,path:'/goal/SourceProgress',comp:'/goal/SourceProgress',st:'有效'},
+    {name:'绩效看板',type:'菜单',sort:3,path:'/goal/performance',comp:'goal/PerformanceBoard',st:'有效'}
+  ]},
+  {name:'解读规则配置',type:'菜单',sort:2,path:'/rule',comp:'/',st:'有效',open:true,children:[
+    {name:'AI开关',type:'菜单',sort:1,path:'/rule/aiswitch',comp:'/rule/AiSwitch/Index',st:'有效'},
+    {name:'客户匹配规则',type:'菜单',sort:2,path:'/rule/match',comp:'/rule/MatchRule',st:'有效'},
+    {name:'推荐规则',type:'菜单',sort:3,path:'/rule/recommend',comp:'/rule/RecommendRule',st:'有效'},
+    {name:'计算指标',type:'菜单',sort:4,path:'/rule/calc',comp:'/rule/CalcIndicator',st:'有效'},
+    {name:'AI解读模板',type:'菜单',sort:5,path:'/rule/template',comp:'/rule/Placeholder',st:'有效'},
+    {name:'合规护栏',type:'菜单',sort:6,path:'/rule/compliance',comp:'/rule/Compliance',st:'有效'},
+    {name:'生效日志',type:'菜单',sort:8,path:'/rule/changelog',comp:'/rule/ChangeLog',st:'有效'}
+  ]},
+  {name:'解读记录查询',type:'菜单',sort:3,path:'/record',comp:'/record/Index',st:'有效',children:[]},
+  {name:'系统权限',type:'菜单',sort:9,path:'/system',comp:'/views/system/Index',st:'有效',open:true,children:[
+    {name:'菜单管理',type:'菜单',sort:1,path:'/system/menu',comp:'/system/MenuManage',st:'有效'},
+    {name:'角色管理',type:'菜单',sort:2,path:'/system/role',comp:'/system/RoleManage',st:'有效'},
+    {name:'用户管理',type:'菜单',sort:3,path:'/system/user',comp:'/system/UserManage',st:'有效'},
+    {name:'外呼租户配置',type:'菜单',sort:4,path:'/system/tenant',comp:'/system/BoundTenant',st:'有效'}
+  ]}
+];
+function menuOps(name){
+  return `<button class="op-link" onclick="toast('演示环境，修改「${name}」仅作示意')">修改</button>
+    <button class="op-link" onclick="openMenuForm('${name}')">新增子级</button>
+    <button class="op-link danger" onclick="toast('演示环境，不删除「${name}」')">删除</button>`;
+}
+function renderMenus(){
+  const rows=[];
+  MENU_TREE.forEach(m=>{
+    const has=m.children&&m.children.length;
+    const tog=has?`<button type="button" class="pg-tog" onclick="toggleMenu('${m.name}')">${m.open===false?'▸':'▾'}</button> `:'';
+    rows.push(`<tr><td>${tog}<b>${m.name}</b></td><td>${m.type}</td><td>${m.sort}</td><td>${m.path}</td><td>${m.comp}</td><td>${m.st}</td><td>${menuOps(m.name)}</td></tr>`);
+    if(has&&m.open!==false) m.children.forEach(c=>{
+      rows.push(`<tr class="menu-sub"><td>${c.name}</td><td>${c.type}</td><td>${c.sort}</td><td>${c.path}</td><td>${c.comp}</td><td>${c.st}</td><td>${menuOps(c.name)}</td></tr>`);
+    });
+  });
+  menuBody.innerHTML=rows.join('');
+}
+function toggleMenu(name){
+  const m=MENU_TREE.find(x=>x.name===name);
+  if(!m) return;
+  m.open=m.open===false;
+  renderMenus();
+}
+let menuParent='';
+function openMenuForm(parent){
+  menuParent=parent||'';
+  mfName.value=''; mfSort.value=0; mfPath.value=''; mfComp.value='';
+  document.querySelector('input[name=mfSt][value=有效]').checked=true;
+  const opts=['<option value="">顶级菜单</option>'].concat(MENU_TREE.map(m=>`<option ${m.name===menuParent?'selected':''}>${m.name}</option>`));
+  mfParent.innerHTML=opts.join('');
+  if(menuParent) mfParent.value=menuParent;
+  mdMenu.classList.add('on');
+}
+function saveMenuForm(){
+  const name=mfName.value.trim();
+  if(!name){ toast('请填写菜单名称','warn'); return; }
+  const item={name,type:mfType.value,sort:+mfSort.value||0,path:mfPath.value.trim()||'/',comp:mfComp.value.trim()||'/',st:document.querySelector('input[name=mfSt]:checked').value};
+  const parent=mfParent.value;
+  if(!parent) MENU_TREE.push(Object.assign(item,{open:true,children:[]}));
+  else {
+    const p=MENU_TREE.find(m=>m.name===parent);
+    if(p){ p.children=p.children||[]; p.children.push(item); p.open=true; }
+  }
+  mdMenu.classList.remove('on');
+  renderMenus();
+  toast('菜单已保存');
+}
+const SYS_ROLES=[
+  {name:'深度解读医生',st:'启用'},
+  {name:'健康咨询师',st:'启用'},
+  {name:'区域管理员',st:'启用'},
+  {name:'解读规则配置',st:'启用'},
+  {name:'超级管理员',st:'启用'}
+];
+let roleEdit='';
+function renderRoles(){
+  const q=roleQ.value.trim();
+  const rows=SYS_ROLES.filter(r=>!q||r.name.includes(q));
+  roleBody.innerHTML=rows.map((r,i)=>`<tr>
+    <td>${i+1}</td><td>${r.name}</td><td><span class="tag ok">${r.st}</span></td>
+    <td>
+      <button class="op-link" onclick="toast('演示环境，修改角色仅作示意')">修改</button>
+      <button class="op-link" onclick="openRoleMenus('${r.name}')">分配菜单</button>
+      <button class="op-link danger" onclick="toast('演示环境，不删除该角色')">删除</button>
+    </td>
+  </tr>`).join('')||'<tr><td colspan="4">无匹配角色</td></tr>';
+}
+function leafNames(){
+  const names=[];
+  MENU_TREE.forEach(m=>{ names.push(m.name); (m.children||[]).forEach(c=>names.push(c.name)); });
+  return names;
+}
+function openRoleMenus(name){
+  roleEdit=name;
+  const role=SYS_ROLES.find(r=>r.name===name);
+  const owned=new Set(role.menus||leafNames());
+  mdRoleTitle.textContent='分配菜单 · '+name;
+  roleTree.innerHTML=MENU_TREE.map(m=>{
+    const kids=(m.children||[]).map(c=>`<label style="display:block;padding:4px 0 4px 22px"><input type="checkbox" class="rm" value="${c.name}" ${owned.has(c.name)?'checked':''}> ${c.name}</label>`).join('');
+    return `<div style="padding:6px 0;border-bottom:1px solid var(--line)">
+      <label><input type="checkbox" class="rm" value="${m.name}" ${owned.has(m.name)?'checked':''}> <b>${m.name}</b></label>
+      ${kids}
+    </div>`;
+  }).join('');
+  mdRole.classList.add('on');
+}
+function saveRoleMenus(){
+  const role=SYS_ROLES.find(r=>r.name===roleEdit);
+  if(role) role.menus=[...document.querySelectorAll('#roleTree .rm:checked')].map(x=>x.value);
+  mdRole.classList.remove('on');
+  toast(roleEdit+' 的菜单已保存');
+}
+const LINE_SHORT=['爱康卓悦北京航天桥光耀东方分院','测试初始化分院','测试初始化分院2222','测试爱康国宾体检中心'];
+let SYS_USERS=[
+  {name:'刘晓莹',email:'xiaoying.liu@ikang.com',phone:'13621408297',st:'启用',roles:['深度解读医生','健康咨询师','区域管理员'],lines:LINE_SHORT.slice(),at:'2026-11-26 16:09:53'},
+  {name:'王萍',email:'ping.wang@ikang.com',phone:'13301375699',st:'启用',roles:['深度解读医生','健康咨询师','区域管理员'],lines:LINE_SHORT.slice(0,3),at:'2026-11-26 13:40:21'},
+  {name:'刘美辰',email:'meichen.liu@ikang.com',phone:'18514616677',st:'启用',roles:['深度解读医生','健康咨询师','超级管理员','解读规则配置','区域管理员'],lines:LINE_SHORT.slice(),at:'2026-11-26 13:40:35'},
+  {name:'田晓婷',email:'xiaoting.tian@ikang.com',phone:'13889330006',st:'启用',roles:['深度解读医生','健康咨询师','区域管理员'],lines:[],at:'—'},
+  {name:'张坤',email:'hqkun.zhang@ikang.com',phone:'17513160938',st:'启用',roles:['区域管理员','解读规则配置','超级管理员','深度解读医生','健康咨询师'],lines:['爱康卓悦北京航天桥光耀东方分院','爱康国宾北京航天桥光耀东方分院VIP部'].concat(LINE_SHORT.slice(1,3)),at:'2026-11-26 15:27:44'},
+  {name:'叶京远',email:'jingyuan.ye@ikang.com',phone:'13146829801',st:'启用',roles:[],lines:[],at:'—'},
+  {name:'吴学伟',email:'xuewei.wu@ikang.com',phone:'15847125145',st:'启用',roles:[],lines:[],at:'—'},
+  {name:'苏洁',email:'jie.su9-ext@ikang.com',phone:'',st:'启用',roles:['超级管理员','区域管理员','深度解读医生','健康咨询师'],lines:['爱康卓悦北京航天桥光耀东方分院'].concat(LINE_SHORT.slice(1)),at:'2026-11-26 16:13:44'},
+  {name:'王伟亚',email:'weiya.wang@ikang.com',phone:'',st:'启用',roles:['区域管理员','解读规则配置','健康咨询师','深度解读医生'],lines:LINE_SHORT.slice(1),at:'2026-11-26 16:13:14'},
+  {name:'杨丽丹',email:'lidan.yang@ikang.com',phone:'',st:'启用',roles:['深度解读医生','健康咨询师','区域管理员'],lines:LINE_SHORT.slice(1),at:'2026-11-26 16:12:03'},
+  {name:'许翠翠',email:'cuicui.xu@ikang.com',phone:'',st:'启用',roles:['深度解读医生','健康咨询师','区域管理员'],lines:LINE_SHORT.slice(1),at:'2026-11-26 16:10:09'},
+  {name:'jwl',email:'wenlei.jia-ext@ikang.com',phone:'',st:'启用',roles:['解读规则配置','超级管理员','区域管理员','深度解读医生','健康咨询师'],lines:['爱康卓悦北京航天桥光耀东方分院','爱康国宾北京航天桥光耀东方分院VIP部'],at:'2026-11-11 11:32:05'},
+  {name:'吴瑶',email:'yao.wu12@ikang.com',phone:'',st:'启用',roles:['超级管理员','区域管理员','解读规则配置','深度解读医生','健康咨询师'],lines:['爱康卓悦北京航天桥光耀东方分院'],at:'2026-11-09 09:57:03'},
+  {name:'张明',email:'zhangming',phone:'',st:'启用',roles:['深度解读医生'],lines:PERMS[0].lines,at:PERMS[0].at}
+];
+let userRoleEdit='';
+function lineText(lines){
+  if(!lines||!lines.length) return '—';
+  const s=lines.join('、');
+  return s.length>42?s.slice(0,42)+'…':s;
+}
+function renderUsers(){
+  const n=userName.value.trim(), m=userMail.value.trim(), p=userPhone.value.trim();
+  const rows=SYS_USERS.filter(u=>(!n||u.name.includes(n))&&(!m||u.email.includes(m))&&(!p||u.phone.includes(p)));
+  userN.textContent=rows.length;
+  userBody.innerHTML=rows.map((u,i)=>`<tr>
+    <td>${i+1}</td><td>${u.name}${u.name==='张明'?' <span class="tag">演示登录医生</span>':''}</td>
+    <td>${u.email}</td><td>${u.phone||'—'}</td><td><span class="tag ok">${u.st}</span></td>
+    <td>${u.roles.length?u.roles.join('、'):'—'}</td>
+    <td title="${(u.lines||[]).join('、')}">${lineText(u.lines)}</td>
+    <td>${u.at}</td>
+    <td style="white-space:nowrap">
+      <button class="op-link" onclick="openUserRoles('${u.name}')">分配角色</button>
+      <button class="op-link" onclick="openUserLines('${u.name}')">分配检线</button>
+    </td>
+  </tr>`).join('')||'<tr><td colspan="9">无匹配用户</td></tr>';
+}
+function openUserRoles(name){
+  userRoleEdit=name;
+  const u=SYS_USERS.find(x=>x.name===name);
+  mdUserRoleTitle.textContent='分配角色 · '+name;
+  userRoleBox.innerHTML=SYS_ROLES.map(r=>`<label style="display:block;padding:6px 0"><input type="checkbox" class="ur" value="${r.name}" ${u.roles.includes(r.name)?'checked':''}> ${r.name}</label>`).join('');
+  mdUserRole.classList.add('on');
+}
+function saveUserRoles(){
+  const u=SYS_USERS.find(x=>x.name===userRoleEdit);
+  if(u) u.roles=[...document.querySelectorAll('#userRoleBox .ur:checked')].map(x=>x.value);
+  mdUserRole.classList.remove('on');
+  renderUsers();
+  toast(userRoleEdit+' 的角色已保存');
+}
+function openUserLines(name){
+  const u=SYS_USERS.find(x=>x.name===name);
+  if(!u) return;
+  let p=PERMS.find(x=>x.name===name);
+  if(!p){
+    p={name:u.name,account:u.email,role:(u.roles||[]).join('、'),key:'',at:u.at,lines:u.lines};
+    PERMS.push(p);
+    u.lines=p.lines;
+  }else u.lines=p.lines;
+  openPerm(name);
+}
+const TENANTS=[
+  {name:'UAT外呼测试',id:'ikang176586992938972315eb7',st:'正常',domain:'Bjgbxzmwcfy',app:'07dde48be809459b9ce3227d36cc77c9',mails:'wenqiang.ruan@ikang.com、hqkun.zhang@ikang.com',op:'阮文强',at:'2026-11-16 11:38:23'}
+];
+function renderTenant(){
+  const n=tnName.value.trim(), id=tnId.value.trim(), st=tnSt.value, mail=tnMail.value.trim();
+  const rows=TENANTS.filter(t=>(!n||t.name.includes(n))&&(!id||t.id.includes(id))&&(!st||t.st===st)&&(!mail||t.mails.includes(mail)));
+  tnBody.innerHTML=rows.map((t,i)=>`<tr>
+    <td>${i+1}</td><td>${t.name}</td><td>${t.id}</td><td><span class="tag ok">${t.st}</span></td>
+    <td>${t.domain}</td><td>${t.app}</td><td>${t.mails}</td><td>${t.op}</td><td>${t.at}</td>
+    <td><button class="op-link" onclick="toast('演示环境，编辑租户仅作示意')">编辑</button></td>
+  </tr>`).join('')||'<tr><td colspan="10">无匹配租户</td></tr>';
 }
 
 /* ---------------- init ---------------- */
@@ -3372,7 +4026,7 @@ document.querySelectorAll('.tip[data-tip]').forEach(el=>{
   pop.innerHTML=el.dataset.tip==='tier'?TIER_TIP:ACT_TIP;
   el.appendChild(pop);
 });
-renderScreen(); renderQueue(); initPatients(); renderLogs(); renderCalls();
+renderScreen(); renderQueue(); renderPushed(); initPatients(); renderLogs(); renderCalls();
 ensureOps();
 </script>
 </body>
